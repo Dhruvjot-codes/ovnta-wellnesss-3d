@@ -32,6 +32,8 @@
 html {
   scroll-behavior: smooth;
   color-scheme: light;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -47,6 +49,13 @@ body {
   background: var(--ivory);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.app-shell {
+  min-width: 0;
+  max-width: 100%;
 }
 
 h1,
@@ -130,6 +139,7 @@ textarea {
 .container {
   width: min(1240px, 100% - 32px);
   margin-inline: auto;
+  min-width: 0;
 }
 
 /* ---------- Buttons ---------- */
@@ -245,27 +255,37 @@ textarea {
 .header-inner {
   display: flex;
   align-items: center;
-  gap: 18px;
-  min-height: 76px;
+  gap: 14px;
+  min-height: 74px;
+  min-width: 0;
+}
+
+.brand-logo {
+  flex: none;
 }
 
 .brand-logo img {
-  height: 50px;
+  height: 46px;
   width: auto;
   object-fit: contain;
+}
+
+.primary-nav {
+  flex: none;
 }
 
 .primary-nav ul {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
 }
 .primary-nav a {
-  padding: 8px 14px;
+  padding: 8px 11px;
   border-radius: 999px;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--ink);
+  white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 .primary-nav a:hover {
@@ -275,8 +295,9 @@ textarea {
 
 .header-search-wrap {
   position: relative;
-  flex: 1;
-  max-width: 340px;
+  flex: 1 1 200px;
+  min-width: 0;
+  max-width: 300px;
   margin-inline-start: auto;
 }
 
@@ -451,12 +472,18 @@ textarea {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
-  gap: 40px;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 36px;
   align-items: center;
-  padding-block: 52px 58px;
+  padding-block: 44px 52px;
   position: relative;
   z-index: 1;
+}
+
+.hero-copy,
+.hero-stage-card {
+  min-width: 0;
+  width: 100%;
 }
 
 .hero-eyebrow {
@@ -527,6 +554,7 @@ textarea {
   padding: 20px;
   box-shadow: 0 28px 64px rgba(2, 18, 9, 0.42);
   border: 1px solid rgba(240, 215, 136, 0.45);
+  overflow: hidden;
 }
 
 .hero-stage-header {
@@ -648,6 +676,8 @@ textarea {
 .scene3d {
   position: relative;
   width: 100%;
+  min-width: 0;
+  height: clamp(290px, 44vw, 390px);
   border-radius: 18px;
   background: radial-gradient(circle at 50% 38%, #ffffff 0%, #f4efe3 64%, #e8e0cf 100%);
   border: 1px solid rgba(201, 164, 76, 0.35);
@@ -656,6 +686,15 @@ textarea {
 
 .scene3d--hero {
   margin-top: 12px;
+  height: clamp(290px, 38vw, 385px);
+}
+
+.scene3d--studio {
+  height: clamp(320px, 46vw, 460px);
+}
+
+.scene3d--modal {
+  height: clamp(260px, 42vw, 370px);
 }
 
 .scene3d-canvas {
@@ -778,9 +817,15 @@ textarea {
 
 .studio-layout {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 28px;
   align-items: start;
+}
+
+.studio-canvas-panel,
+.studio-detail-panel {
+  min-width: 0;
+  width: 100%;
 }
 
 .studio-detail-panel {
@@ -1045,7 +1090,7 @@ textarea {
 
 .products-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(255px, 100%), 1fr));
   gap: 20px;
 }
 
@@ -1279,7 +1324,7 @@ textarea {
 /* Combos Showcase */
 .combos-showcase {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
   margin-top: 34px;
 }
@@ -1288,9 +1333,10 @@ textarea {
   border-radius: 24px;
   padding: 26px;
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 16px;
   align-items: center;
+  min-width: 0;
 }
 .combo-banner--emerald {
   background: linear-gradient(135deg, #06341c, #0e6336);
@@ -1355,7 +1401,7 @@ textarea {
 
 .herbs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
   gap: 16px;
 }
 
@@ -1430,7 +1476,7 @@ textarea {
 /* ---------- Offers & Story ---------- */
 .offers-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -1493,7 +1539,7 @@ textarea {
 
 .story-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 32px;
   align-items: start;
 }
@@ -1598,7 +1644,7 @@ textarea {
 
 .reviews-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -1662,7 +1708,7 @@ textarea {
 
 .faq-layout {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: 36px;
   align-items: start;
 }
@@ -1747,7 +1793,7 @@ textarea {
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: 36px;
   align-items: start;
 }
@@ -1850,7 +1896,7 @@ textarea {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr);
   gap: 28px;
   padding-bottom: 36px;
 }
@@ -1948,9 +1994,14 @@ dialog::backdrop {
 
 .product-modal-grid {
   display: grid;
-  grid-template-columns: 0.95fr 1.05fr;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   gap: 26px;
   margin-top: 20px;
+}
+
+.product-modal-visual,
+.product-modal-info {
+  min-width: 0;
 }
 
 .view-toggle {
@@ -2334,9 +2385,14 @@ dialog::backdrop {
 /* ---------- Checkout & Aux Modals ---------- */
 .checkout-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
   gap: 24px;
   margin-top: 18px;
+}
+
+.checkout-form,
+.checkout-summary {
+  min-width: 0;
 }
 .checkout-form h1 {
   font-family: var(--font-display);
@@ -2538,10 +2594,22 @@ dialog::backdrop {
   padding-bottom: 14px;
   border-bottom: 1px solid var(--line);
 }
+.mobile-search-form {
+  margin-top: 14px;
+}
+.mobile-search-form input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--ivory);
+}
+
 .mobile-nav-list {
   display: grid;
   gap: 6px;
-  margin-top: 16px;
+  margin-top: 12px;
 }
 .mobile-nav-list a {
   display: block;
@@ -2572,6 +2640,8 @@ dialog::backdrop {
   left: 50%;
   transform: translateX(-50%);
   z-index: 120;
+  max-width: calc(100dvw - 32px);
+  text-align: center;
   background: var(--emerald-deep);
   color: #fff;
   padding: 11px 20px;
@@ -2583,14 +2653,33 @@ dialog::backdrop {
 }
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .primary-nav {
     display: none;
   }
   .mobile-menu-btn {
     display: grid;
   }
-  .hero-grid,
+}
+
+@media (max-width: 960px) {
+  .section {
+    padding-block: 48px;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-block: 32px 38px;
+  }
+  .hero-stage-card {
+    padding: 16px;
+  }
+  .scene3d--hero {
+    height: clamp(280px, 68vw, 360px);
+  }
+  .scene3d--studio {
+    height: clamp(290px, 70vw, 400px);
+  }
   .studio-layout,
   .story-grid,
   .faq-layout,
@@ -2603,26 +2692,78 @@ dialog::backdrop {
   .offers-grid,
   .reviews-grid,
   .trust-ribbon-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .footer-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 680px) {
+  .container {
+    width: min(1240px, 100% - 24px);
+  }
+  .announce-bar {
+    font-size: 0.72rem;
+    padding: 6px 10px;
+  }
   .header-inner {
-    gap: 10px;
+    gap: 8px;
+    min-height: 64px;
+  }
+  .brand-logo img {
+    height: 38px;
   }
   .header-search-wrap {
     display: none;
   }
+  .icon-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+  .cart-trigger {
+    padding: 0 12px;
+    min-height: 40px;
+  }
   .cart-label {
     display: none;
   }
+  .hero-copy h1 {
+    font-size: clamp(1.85rem, 8.2vw, 2.5rem);
+  }
+  .hero-lead {
+    font-size: 0.96rem;
+  }
   .hero-metrics {
-    grid-template-columns: 1fr;
-    gap: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .hero-metrics dd {
+    font-size: 0.92rem;
+  }
+  .hero-stage-actions {
+    flex-direction: column;
+  }
+  .hero-stage-actions .btn {
+    width: 100%;
+  }
+  .studio-pill-rail {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-height: none;
+    padding-bottom: 8px;
+  }
+  .studio-prod-pill {
+    flex: none;
+  }
+  .studio-card-info {
+    padding: 18px;
+  }
+  .studio-btn-group {
+    width: 100%;
+  }
+  .studio-btn-group .btn {
+    flex: 1 1 auto;
   }
   .combos-showcase,
   .offers-grid,
@@ -2635,7 +2776,42 @@ dialog::backdrop {
   .order-receipt-card {
     grid-template-columns: 1fr;
   }
+  .modal-dialog {
+    width: calc(100dvw - 16px);
+    max-height: 92dvh;
+    border-radius: 18px;
+  }
+  .modal-shell {
+    padding: 16px;
+    max-height: 92dvh;
+  }
   .modal-cta-row {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 440px) {
+  .hero-metrics {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .scene3d-hint {
+    font-size: 0.66rem;
+    padding: 3px 8px;
+  }
+  .scene3d-controls {
+    bottom: 8px;
+    left: 8px;
+    right: 8px;
+    gap: 4px;
+  }
+  .scene3d-btn,
+  .scene3d-icon-btn {
+    min-height: 28px;
+    padding: 0 8px;
+    font-size: 0.7rem;
+  }
+  .scene3d-btn span {
+    display: none;
   }
 }

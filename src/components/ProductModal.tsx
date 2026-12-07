@@ -160,7 +160,6 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               <AyurvedicScene3D
                 product={product}
                 variant="modal"
-                height={380}
                 defaultOrbit={true}
               />
             ) : (

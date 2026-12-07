@@ -130,19 +130,19 @@ function createLabelTexture(
   const frontCx = 256;
   const backCx = 768;
 
-  // Curved signature sash on front (spanning softly into edges)
+  // Curved signature sash on front (gracefully contained inside front face with clean side margins)
   ctx.save();
   ctx.beginPath();
-  ctx.rect(0, 0, 520, h);
+  ctx.rect(24, 0, 464, h);
   ctx.clip();
 
   ctx.beginPath();
-  ctx.moveTo(0, 175);
-  ctx.bezierCurveTo(160, 235, 340, 140, 520, 200);
-  ctx.lineTo(520, 355);
-  ctx.bezierCurveTo(340, 295, 160, 390, 0, 330);
+  ctx.moveTo(20, 178);
+  ctx.bezierCurveTo(160, 238, 340, 142, 492, 200);
+  ctx.lineTo(492, 355);
+  ctx.bezierCurveTo(340, 298, 160, 392, 20, 330);
   ctx.closePath();
-  const sashGrad = ctx.createLinearGradient(0, 160, 520, 360);
+  const sashGrad = ctx.createLinearGradient(20, 160, 492, 360);
   sashGrad.addColorStop(0, accent);
   sashGrad.addColorStop(0.55, accent);
   sashGrad.addColorStop(1, '#081b11');
@@ -150,7 +150,7 @@ function createLabelTexture(
   ctx.fill();
 
   // Metallic gold upper & lower wave trim
-  const goldGrad = ctx.createLinearGradient(0, 150, 520, 360);
+  const goldGrad = ctx.createLinearGradient(20, 150, 492, 360);
   goldGrad.addColorStop(0, '#B88928');
   goldGrad.addColorStop(0.5, '#F4DC88');
   goldGrad.addColorStop(1, '#B88928');
@@ -158,19 +158,19 @@ function createLabelTexture(
   ctx.lineWidth = 6;
 
   ctx.beginPath();
-  ctx.moveTo(0, 175);
-  ctx.bezierCurveTo(160, 235, 340, 140, 520, 200);
+  ctx.moveTo(20, 178);
+  ctx.bezierCurveTo(160, 238, 340, 142, 492, 200);
   ctx.stroke();
 
   ctx.beginPath();
-  ctx.moveTo(0, 330);
-  ctx.bezierCurveTo(160, 390, 340, 295, 520, 355);
+  ctx.moveTo(20, 330);
+  ctx.bezierCurveTo(160, 392, 340, 298, 492, 355);
   ctx.stroke();
 
   // Botanical gold leaf flourishes on white areas
-  drawGoldLeafSprig(ctx, 42, 405, 0.72, false);
-  drawGoldLeafSprig(ctx, 470, 115, 0.75, true);
-  drawGoldLeafSprig(ctx, 466, 415, 0.65, true);
+  drawGoldLeafSprig(ctx, 52, 405, 0.7, false);
+  drawGoldLeafSprig(ctx, 456, 115, 0.72, true);
+  drawGoldLeafSprig(ctx, 452, 415, 0.62, true);
   ctx.restore();
 
   // Brand emblem + wordmark at top front
@@ -492,10 +492,10 @@ export const AyurvedicScene3D: React.FC<AyurvedicScene3DProps> = ({
 
   const controlsRef = useRef({
     autoRotate: true,
-    targetRotY: 0.28,
-    currentRotY: 0.28,
-    targetRotX: 0.08,
-    currentRotX: 0.08,
+    targetRotY: 0.12,
+    currentRotY: 0.12,
+    targetRotX: 0.06,
+    currentRotX: 0.06,
     targetZoom: 1,
     currentZoom: 1,
     isDragging: false,
@@ -524,13 +524,13 @@ export const AyurvedicScene3D: React.FC<AyurvedicScene3DProps> = ({
     }
 
     const disposables: Array<{ dispose: () => void }> = [];
-    const width = host.clientWidth || 460;
-    const targetH = height || host.clientHeight || 440;
+    const width = host.clientWidth || 360;
+    const targetH = host.clientHeight || height || 360;
 
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(34, width / targetH, 0.1, 50);
-    camera.position.set(0, 0.42, 6.2);
+    camera.position.set(0, 0.36, 6.4);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -733,7 +733,7 @@ export const AyurvedicScene3D: React.FC<AyurvedicScene3DProps> = ({
       const c = controlsRef.current;
 
       if (c.autoRotate && !c.isDragging && !c.reducedMotion) {
-        c.targetRotY += dt * 0.42;
+        c.targetRotY += dt * 0.26;
       }
 
       c.currentRotY += (c.targetRotY - c.currentRotY) * 0.1;
@@ -742,7 +742,7 @@ export const AyurvedicScene3D: React.FC<AyurvedicScene3DProps> = ({
 
       stageGroup.rotation.y = c.currentRotY;
       stageGroup.rotation.x = c.currentRotX;
-      camera.position.z = 6.2 / c.currentZoom;
+      camera.position.z = (width < 400 ? 6.9 : 6.2) / c.currentZoom;
 
       if (!c.reducedMotion) {
         productGroup.position.y = Math.sin(elapsed * 1.45) * 0.055;
@@ -785,8 +785,8 @@ export const AyurvedicScene3D: React.FC<AyurvedicScene3DProps> = ({
 
     const handleResize = () => {
       if (!host) return;
-      const w = host.clientWidth || 460;
-      const h = height || host.clientHeight || 440;
+      const w = host.clientWidth || 320;
+      const h = host.clientHeight || height || 320;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
@@ -850,10 +850,7 @@ export const AyurvedicScene3D: React.FC<AyurvedicScene3DProps> = ({
   };
 
   return (
-    <div
-      className={`scene3d scene3d--${variant}`}
-      style={{ height: height ? `${height}px` : undefined }}
-    >
+    <div className={`scene3d scene3d--${variant}`}>
       <div
         ref={hostRef}
         className="scene3d-canvas"

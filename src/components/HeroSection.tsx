@@ -97,7 +97,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <AyurvedicScene3D
             product={activeProduct}
             variant="hero"
-            height={390}
             defaultOrbit={true}
           />
 

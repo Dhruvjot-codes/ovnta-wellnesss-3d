@@ -37,7 +37,6 @@ export const StudioSection: React.FC<StudioSectionProps> = ({
             <AyurvedicScene3D
               product={active}
               variant="studio"
-              height={460}
               defaultOrbit={true}
             />
           </div>

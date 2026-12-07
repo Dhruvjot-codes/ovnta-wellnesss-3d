@@ -257,6 +257,25 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           <nav aria-label="Mobile menu">
+            <form
+              className="mobile-search-form"
+              onSubmit={(e) => {
+                e.preventDefault();
+                closeDrawer();
+                document.getElementById('collection')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
+              <label htmlFor="mobile-search-input" className="visually-hidden">
+                Search products
+              </label>
+              <input
+                id="mobile-search-input"
+                type="search"
+                value={searchQuery}
+                onChange={(e) => onSearchChange(e.target.value)}
+                placeholder="Search products…"
+              />
+            </form>
             <ul className="mobile-nav-list">
               {NAV_LINKS.map((item) => (
                 <li key={item.href}>
