@@ -32,10 +32,7 @@ export const App: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
 
-  const [modalProduct, setModalProduct] = useState<{
-    product: Product;
-    startIn3D: boolean;
-  } | null>(null);
+  const [modalProduct, setModalProduct] = useState<Product | null>(null);
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [auxModal, setAuxModal] = useState<'wishlist' | 'orders' | null>(null);
@@ -164,9 +161,7 @@ export const App: React.FC = () => {
         ordersCount={orders.length}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
-        onOpenProduct={(product, startIn3D = false) =>
-          setModalProduct({ product, startIn3D })
-        }
+        onOpenProduct={(product) => setModalProduct(product)}
         onOpenCart={() => setCartOpen(true)}
         onOpenWishlist={() => setAuxModal('wishlist')}
         onOpenOrders={() => setAuxModal('orders')}
@@ -175,18 +170,14 @@ export const App: React.FC = () => {
       <main id="main-content">
         <HeroSection
           products={PRODUCTS}
-          onOpenProduct={(product, startIn3D = false) =>
-            setModalProduct({ product, startIn3D })
-          }
+          onOpenProduct={(product) => setModalProduct(product)}
           onAddToCart={(id) => addToCart(id, 1)}
         />
 
         <StudioSection
           products={PRODUCTS}
           onAddToCart={(id) => addToCart(id, 1)}
-          onOpenProduct={(product, startIn3D = true) =>
-            setModalProduct({ product, startIn3D })
-          }
+          onOpenProduct={(product) => setModalProduct(product)}
         />
 
         <CollectionSection
@@ -203,9 +194,7 @@ export const App: React.FC = () => {
           onClearHerb={() => setSelectedHerb(null)}
           onClearSearch={() => setSearchQuery('')}
           onSortChange={setSortBy}
-          onOpenProduct={(product, startIn3D = false) =>
-            setModalProduct({ product, startIn3D })
-          }
+          onOpenProduct={(product) => setModalProduct(product)}
           onToggleWishlist={toggleWishlist}
           onSetQty={(id, nextQty) => {
             const prev = getQty(id);
@@ -232,10 +221,9 @@ export const App: React.FC = () => {
       </main>
 
       <ProductModal
-        product={modalProduct?.product ?? null}
-        startIn3D={modalProduct?.startIn3D ?? true}
+        product={modalProduct}
         isWishlisted={
-          modalProduct ? wishlist.includes(modalProduct.product.id) : false
+          modalProduct ? wishlist.includes(modalProduct.id) : false
         }
         onClose={() => setModalProduct(null)}
         onAddToCart={addToCart}
@@ -275,7 +263,7 @@ export const App: React.FC = () => {
         onClose={() => setAuxModal(null)}
         onAddToCart={(id) => addToCart(id, 1)}
         onToggleWishlist={toggleWishlist}
-        onOpenProduct={(p) => setModalProduct({ product: p, startIn3D: true })}
+        onOpenProduct={(p) => setModalProduct(p)}
       />
 
       {toastMsg && (

@@ -17,7 +17,7 @@ interface HeaderProps {
   ordersCount: number;
   searchQuery: string;
   onSearchChange: (value: string) => void;
-  onOpenProduct: (product: Product, startIn3D?: boolean) => void;
+  onOpenProduct: (product: Product) => void;
   onOpenCart: () => void;
   onOpenWishlist: () => void;
   onOpenOrders: () => void;
@@ -25,7 +25,7 @@ interface HeaderProps {
 
 const NAV_LINKS = [
   { href: '#collection', label: 'Collection' },
-  { href: '#studio-3d', label: '3D Studio' },
+  { href: '#ayurvedic-craft', label: 'Ayurvedic Craft' },
   { href: '#botanicals', label: 'Botanicals' },
   { href: '#our-story', label: 'Our Story' },
   { href: '#faqs', label: 'FAQs' },
@@ -176,7 +176,7 @@ export const Header: React.FC<HeaderProps> = ({
                     className="search-hit"
                     onMouseDown={(e) => {
                       e.preventDefault();
-                      onOpenProduct(p, false);
+                      onOpenProduct(p);
                       setSearchFocused(false);
                     }}
                   >
@@ -244,7 +244,7 @@ export const Header: React.FC<HeaderProps> = ({
       >
         <div className="nav-drawer-sheet">
           <div className="nav-drawer-top">
-            <img src="/images/logo.png" alt="OVNTA Wellnesss" width={140} height={45} />
+            <img src="/images/logo.png" alt="OVNTA Wellnesss" width={160} height={52} />
             <button
               type="button"
               className="icon-btn"

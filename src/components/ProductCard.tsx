@@ -1,5 +1,5 @@
 import React from 'react';
-import { Box, Heart, Minus, Plus } from 'lucide-react';
+import { Eye, Heart, Minus, Plus } from 'lucide-react';
 import type { Product } from '../types';
 import { ProductArtwork } from './ProductArtwork';
 import { discountPercent, formatINR } from '../services/storeApi';
@@ -8,7 +8,7 @@ interface ProductCardProps {
   product: Product;
   qtyInCart: number;
   isWishlisted: boolean;
-  onOpenProduct: (product: Product, startIn3D?: boolean) => void;
+  onOpenProduct: (product: Product) => void;
   onToggleWishlist: (productId: string) => void;
   onSetQty: (productId: string, nextQty: number) => void;
 }
@@ -29,7 +29,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         <button
           type="button"
           className="product-media-trigger"
-          onClick={() => onOpenProduct(product, false)}
+          onClick={() => onOpenProduct(product)}
           aria-label={`View details for ${product.name}`}
         >
           <ProductArtwork product={product} className="product-img" />
@@ -45,12 +45,12 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <button
             type="button"
             className="quick-3d-btn"
-            onClick={() => onOpenProduct(product, true)}
-            aria-label={`Inspect ${product.name} in 3D`}
-            title="Inspect 3D bottle"
+            onClick={() => onOpenProduct(product)}
+            aria-label={`Quick view ${product.name}`}
+            title="Quick view herbs & details"
           >
-            <Box size={14} aria-hidden="true" />
-            <span>3D</span>
+            <Eye size={14} aria-hidden="true" />
+            <span>View</span>
           </button>
 
           <button
@@ -83,7 +83,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <button
             type="button"
             className="product-title-btn"
-            onClick={() => onOpenProduct(product, false)}
+            onClick={() => onOpenProduct(product)}
           >
             {product.name}
           </button>

@@ -139,13 +139,13 @@ export const OffersAndStory: React.FC<StoryReviewsFaqContactProps> = ({
 
           <div className="journey-panel">
             <span className="eyebrow">Simple 4-Step Order</span>
-            <h3>From 3D Inspection to Your Doorstep</h3>
+            <h3>From Herbal Discovery to Your Doorstep</h3>
             <ol className="journey-steps">
               <li>
                 <span className="step-num">1</span>
                 <div>
-                  <strong>Explore &amp; Spin in 3D</strong>
-                  <p>Browse by wellness need and inspect bottle ingredients in 360°.</p>
+                  <strong>Explore Herbs &amp; Specialties</strong>
+                  <p>Browse by wellness need and review full Hindi &amp; English labels.</p>
                 </div>
               </li>
               <li>
@@ -507,16 +507,14 @@ export const FaqAndContactSection: React.FC<StoryReviewsFaqContactProps> = ({
         <div className="container footer-grid">
           <div className="footer-brand">
             <img
-              src="/images/logo.png"
-              alt="OVNTA Wellnesss"
-              width={190}
-              height={62}
+              src="/images/logo-crest.png"
+              alt="OVNTA Wellnesss — Nature se Future tak"
+              width={185}
+              height={165}
               loading="lazy"
             />
             <p className="footer-tagline">
               Thoughtful care. Everyday wellness.
-              <br />
-              <em>Nature se Future tak.</em>
             </p>
           </div>
 
@@ -524,7 +522,7 @@ export const FaqAndContactSection: React.FC<StoryReviewsFaqContactProps> = ({
             <h4>Explore</h4>
             <ul>
               <li><a href="#collection">All Formulations</a></li>
-              <li><a href="#studio-3d">Interactive 3D Studio</a></li>
+              <li><a href="#ayurvedic-craft">Ayurvedic Craft</a></li>
               <li><a href="#botanicals">Botanical Atlas</a></li>
               <li><a href="#our-story">Our Story</a></li>
             </ul>

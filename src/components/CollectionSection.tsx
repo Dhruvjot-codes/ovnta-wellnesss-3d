@@ -36,7 +36,7 @@ interface CollectionSectionProps {
   onClearHerb: () => void;
   onClearSearch: () => void;
   onSortChange: (sort: SortOption) => void;
-  onOpenProduct: (product: Product, startIn3D?: boolean) => void;
+  onOpenProduct: (product: Product) => void;
   onToggleWishlist: (id: string) => void;
   onSetQty: (id: string, qty: number) => void;
 }
@@ -86,8 +86,8 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
             <span className="eyebrow">Shop by Wellness Need</span>
             <h2>The OVNTA Formulation Collection</h2>
             <p>
-              Select a wellness focus below, spin any product in 3D, or add directly to
-              your bag.
+              Select a wellness focus below, view its real Ayurvedic herbs &amp;
+              specialty, or add directly to your bag.
             </p>
           </div>
           <div className="sort-wrap">
@@ -229,9 +229,9 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
                   <button
                     type="button"
                     className="btn btn-outline-light btn-sm"
-                    onClick={() => onOpenProduct(dailyCombo, true)}
+                    onClick={() => onOpenProduct(dailyCombo)}
                   >
-                    View 3D Duo
+                    View Combo Herbs
                   </button>
                 </div>
               </div>
@@ -262,9 +262,9 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
                   <button
                     type="button"
                     className="btn btn-ghost-dark btn-sm"
-                    onClick={() => onOpenProduct(familyPack, true)}
+                    onClick={() => onOpenProduct(familyPack)}
                   >
-                    View 3D Pack
+                    View Pack Details
                   </button>
                 </div>
               </div>

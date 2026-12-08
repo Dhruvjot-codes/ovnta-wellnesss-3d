@@ -1,25 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  Box,
   CheckCircle2,
   Heart,
-  Image as ImageIcon,
   MapPin,
   Minus,
   Plus,
   ShoppingBag,
+  Sprout,
   X,
   Zap,
 } from 'lucide-react';
 import type { Product } from '../types';
-import { AyurvedicScene3D } from './AyurvedicScene3D';
 import { ProductArtwork } from './ProductArtwork';
 import { discountPercent, formatINR, storeApi } from '../services/storeApi';
 import { BRAND_CONFIG } from '../data/catalog';
 
 interface ProductModalProps {
   product: Product | null;
-  startIn3D: boolean;
   isWishlisted: boolean;
   onClose: () => void;
   onAddToCart: (productId: string, qty: number) => void;
@@ -29,7 +26,6 @@ interface ProductModalProps {
 
 export const ProductModal: React.FC<ProductModalProps> = ({
   product,
-  startIn3D,
   isWishlisted,
   onClose,
   onAddToCart,
@@ -37,7 +33,6 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   onToggleWishlist,
 }) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [viewMode, setViewMode] = useState<'photo' | '3d'>('3d');
   const [activeTab, setActiveTab] = useState<'overview' | 'hindi' | 'dosage'>('overview');
   const [qty, setQty] = useState(1);
   const [pincode, setPincode] = useState('');
@@ -51,7 +46,6 @@ export const ProductModal: React.FC<ProductModalProps> = ({
     const dlg = dialogRef.current;
     if (!dlg) return;
     if (product) {
-      setViewMode(startIn3D || !product.image ? '3d' : 'photo');
       setActiveTab('overview');
       setQty(1);
       setPinResult(null);
@@ -59,7 +53,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
     } else if (dlg.open) {
       dlg.close();
     }
-  }, [product, startIn3D]);
+  }, [product]);
 
   useEffect(() => {
     const dlg = dialogRef.current;
@@ -133,40 +127,16 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
         <div className="product-modal-grid">
           <div className="product-modal-visual">
-            <div className="view-toggle" role="tablist" aria-label="Product media mode">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={viewMode === '3d'}
-                className={viewMode === '3d' ? 'is-active' : ''}
-                onClick={() => setViewMode('3d')}
-              >
-                <Box size={15} aria-hidden="true" />
-                <span>Interactive 3D</span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={viewMode === 'photo'}
-                className={viewMode === 'photo' ? 'is-active' : ''}
-                onClick={() => setViewMode('photo')}
-              >
-                <ImageIcon size={15} aria-hidden="true" />
-                <span>Studio Pack</span>
-              </button>
+            <div className="modal-photo-frame">
+              <ProductArtwork product={product} className="modal-photo-img" />
             </div>
-
-            {viewMode === '3d' ? (
-              <AyurvedicScene3D
-                product={product}
-                variant="modal"
-                defaultOrbit={true}
-              />
-            ) : (
-              <div className="modal-photo-frame">
-                <ProductArtwork product={product} className="modal-photo-img" />
-              </div>
-            )}
+            <div className="modal-herb-strip">
+              <strong>
+                <Sprout size={14} aria-hidden="true" /> Key Ayurvedic Herbs &amp;
+                Ingredients
+              </strong>
+              <p>{product.enIng}</p>
+            </div>
           </div>
 
           <div className="product-modal-info">
@@ -254,7 +224,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
             <form className="pincode-box" onSubmit={checkPin}>
               <label htmlFor="modal-pincode">
-                <MapPin size={14} aria-hidden="true" /> Check Delivery &amp; COD Availability
+                <MapPin size={14} aria-hidden="true" /> Check Delivery &amp; COD
+                Availability
               </label>
               <div className="pincode-row">
                 <input

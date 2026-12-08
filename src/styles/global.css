@@ -672,105 +672,213 @@ textarea {
   font-size: 0.78rem;
 }
 
-/* ---------- 3D Canvas Component ---------- */
-.scene3d {
+/* ---------- Hero & Studio Photography Frames ---------- */
+.hero-photo-frame {
   position: relative;
-  width: 100%;
-  min-width: 0;
-  height: clamp(290px, 44vw, 390px);
-  border-radius: 18px;
-  background: radial-gradient(circle at 50% 38%, #ffffff 0%, #f4efe3 64%, #e8e0cf 100%);
-  border: 1px solid rgba(201, 164, 76, 0.35);
-  overflow: hidden;
-}
-
-.scene3d--hero {
   margin-top: 12px;
-  height: clamp(290px, 38vw, 385px);
+  border-radius: 18px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--parchment);
+  border: 1px solid rgba(201, 164, 76, 0.35);
 }
 
-.scene3d--studio {
-  height: clamp(320px, 46vw, 460px);
-}
-
-.scene3d--modal {
-  height: clamp(260px, 42vw, 370px);
-}
-
-.scene3d-canvas {
+.hero-photo-img {
   width: 100%;
   height: 100%;
-  cursor: grab;
-  touch-action: pan-y;
-}
-.scene3d-canvas:active {
-  cursor: grabbing;
+  object-fit: cover;
 }
 
-.scene3d-hint {
+.hero-herb-overlay {
   position: absolute;
-  top: 10px;
-  left: 12px;
-  background: rgba(20, 34, 25, 0.76);
-  color: #fff;
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 999px;
-  pointer-events: none;
-}
-
-.scene3d-controls {
-  position: absolute;
-  bottom: 10px;
   left: 10px;
   right: 10px;
+  bottom: 10px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  flex-wrap: wrap;
-  pointer-events: none;
-}
-
-.scene3d-controls > * {
-  pointer-events: auto;
-}
-
-.scene3d-btn,
-.scene3d-icon-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 32px;
-  padding: 0 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(20, 34, 25, 0.14);
-  color: var(--ink);
-  font-size: 0.75rem;
-  font-weight: 700;
+  gap: 7px;
+  background: rgba(10, 34, 20, 0.84);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 0.76rem;
+  font-weight: 600;
   backdrop-filter: blur(8px);
 }
-.scene3d-btn:hover,
-.scene3d-icon-btn:hover {
-  background: var(--emerald);
-  color: #fff;
-  border-color: var(--emerald);
+.hero-herb-overlay svg {
+  color: var(--gold-light);
+  flex: none;
 }
-.scene3d-btn.is-active {
-  background: var(--emerald);
-  color: #fff;
-  border-color: var(--emerald);
+.hero-herb-overlay span {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  line-clamp: 1;
+  overflow: clip;
 }
 
-.scene3d-zoom-group {
-  display: inline-flex;
-  gap: 4px;
-  margin-inline-start: auto;
+.craft-makers-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 52px;
 }
-.scene3d-icon-btn {
-  padding: 0 8px;
+
+.craft-photo-card {
+  margin: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-md);
+}
+.craft-photo-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.craft-photo-card figcaption {
+  padding: 16px 20px;
+  background: var(--surface);
+}
+.craft-photo-card figcaption strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  color: var(--ink);
+}
+.craft-photo-card figcaption span {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.craft-copy-card h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+  line-height: 1.15;
+  margin: 8px 0 12px;
+}
+.craft-copy-card > p {
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
+.craft-specialty-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.craft-spec {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 13px;
+  border-radius: 14px;
+}
+.craft-spec svg {
+  color: var(--emerald);
+  margin-top: 2px;
+  flex: none;
+}
+.craft-spec strong,
+.craft-spec span {
+  display: block;
+}
+.craft-spec strong {
+  font-size: 0.86rem;
+}
+.craft-spec span {
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.craft-apothecary-banner {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 124px 1fr;
+  gap: 14px;
+  align-items: center;
+  background: var(--emerald-deep);
+  color: #fff;
+  padding: 12px;
+  border-radius: 16px;
+}
+.craft-apothecary-banner img {
+  width: 124px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.craft-apothecary-banner strong {
+  color: var(--gold-light);
+  font-size: 0.92rem;
+  display: block;
+}
+.craft-apothecary-banner p {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.82);
+  margin-top: 4px;
+}
+
+.specialty-head {
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.studio-photo-stage {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.studio-photo-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.studio-photo-caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 18px;
+  background: var(--emerald-tint);
+  border-top: 1px solid var(--line);
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+.studio-photo-caption svg {
+  color: var(--emerald);
+  flex: none;
+}
+
+.modal-herb-strip {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--emerald-tint);
+  border: 1px solid #d5e5d8;
+}
+.modal-herb-strip strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--emerald);
+}
+.modal-herb-strip p {
+  margin-top: 4px;
+  font-size: 0.84rem;
+  color: var(--ink);
 }
 
 /* ---------- Shared Section Styling ---------- */
@@ -1902,9 +2010,12 @@ textarea {
 }
 
 .footer-brand img {
-  background: rgba(255, 255, 255, 0.94);
-  padding: 8px 14px;
-  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 12px 18px;
+  border-radius: 16px;
+  width: auto;
+  height: 112px;
+  object-fit: contain;
 }
 
 .footer-tagline {
@@ -2674,12 +2785,7 @@ dialog::backdrop {
   .hero-stage-card {
     padding: 16px;
   }
-  .scene3d--hero {
-    height: clamp(280px, 68vw, 360px);
-  }
-  .scene3d--studio {
-    height: clamp(290px, 70vw, 400px);
-  }
+  .craft-makers-grid,
   .studio-layout,
   .story-grid,
   .faq-layout,
@@ -2795,23 +2901,12 @@ dialog::backdrop {
     grid-template-columns: 1fr;
     gap: 10px;
   }
-  .scene3d-hint {
-    font-size: 0.66rem;
-    padding: 3px 8px;
+  .craft-specialty-grid,
+  .craft-apothecary-banner {
+    grid-template-columns: 1fr;
   }
-  .scene3d-controls {
-    bottom: 8px;
-    left: 8px;
-    right: 8px;
-    gap: 4px;
-  }
-  .scene3d-btn,
-  .scene3d-icon-btn {
-    min-height: 28px;
-    padding: 0 8px;
-    font-size: 0.7rem;
-  }
-  .scene3d-btn span {
-    display: none;
+  .craft-apothecary-banner img {
+    width: 100%;
+    height: 150px;
   }
 }

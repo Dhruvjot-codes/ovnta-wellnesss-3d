@@ -1,12 +1,20 @@
 import React, { useState } from 'react';
-import { ArrowRight, Box, ShieldCheck, Sparkles, Truck, Wallet } from 'lucide-react';
+import {
+  ArrowRight,
+  Leaf,
+  ShieldCheck,
+  Sparkles,
+  Sprout,
+  Truck,
+  Wallet,
+} from 'lucide-react';
 import type { Product } from '../types';
-import { AyurvedicScene3D } from './AyurvedicScene3D';
+import { ProductArtwork } from './ProductArtwork';
 import { formatINR } from '../services/storeApi';
 
 interface HeroSectionProps {
   products: Product[];
-  onOpenProduct: (product: Product, startIn3D?: boolean) => void;
+  onOpenProduct: (product: Product) => void;
   onAddToCart: (productId: string) => void;
 }
 
@@ -27,7 +35,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     products.find((p) => p.id === id)
   ).filter((p): p is Product => Boolean(p));
 
-  const [selectedId, setSelectedId] = useState(featuredList[0]?.id || 'aabha-drops');
+  const [selectedId, setSelectedId] = useState(
+    featuredList[0]?.id || 'aabha-drops'
+  );
   const activeProduct =
     featuredList.find((p) => p.id === selectedId) || products[0];
 
@@ -38,7 +48,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="hero-copy">
           <div className="hero-eyebrow">
             <Sparkles size={14} aria-hidden="true" />
-            <span>Ayurvedic Formulations · Ludhiana, Punjab</span>
+            <span>Classical Ayurveda · Crafted in Ludhiana, Punjab</span>
           </div>
 
           <h1 id="main-heading" tabIndex={-1}>
@@ -47,9 +57,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </h1>
 
           <p className="hero-lead">
-            Time-honoured Indian botanicals refined into precision wellness drops,
-            resins, and herbal supplements. Spin our live 3D formulations to inspect
-            every ingredient before you order.
+            Time-honoured Indian botanicals prepared with experienced Ayurvedic
+            practitioners into pure wellness drops, resins, and herbal
+            formulations—showcasing every real herb inside.
           </p>
 
           <div className="hero-cta-row">
@@ -57,9 +67,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <span>Explore Collection</span>
               <ArrowRight size={17} aria-hidden="true" />
             </a>
-            <a href="#studio-3d" className="btn btn-outline-light">
-              <Box size={17} aria-hidden="true" />
-              <span>Launch 3D Studio</span>
+            <a href="#ayurvedic-craft" className="btn btn-outline-light">
+              <Leaf size={17} aria-hidden="true" />
+              <span>Meet the Craft &amp; Herbs</span>
             </a>
           </div>
 
@@ -82,7 +92,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="hero-stage-card">
           <div className="hero-stage-header">
             <div>
-              <span className="stage-badge">Interactive 3D Preview</span>
+              <span className="stage-badge">Signature Formulation &amp; Herbs</span>
               <h2>{activeProduct.name}</h2>
               <p>
                 {activeProduct.cat} · {activeProduct.size}
@@ -94,13 +104,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </div>
 
-          <AyurvedicScene3D
-            product={activeProduct}
-            variant="hero"
-            defaultOrbit={true}
-          />
+          <div className="hero-photo-frame">
+            <ProductArtwork
+              product={activeProduct}
+              className="hero-photo-img"
+              priority={true}
+            />
+            <div className="hero-herb-overlay">
+              <Sprout size={14} aria-hidden="true" />
+              <span>{activeProduct.enIng}</span>
+            </div>
+          </div>
 
-          <div className="hero-switcher" role="group" aria-label="Switch 3D hero product">
+          <div
+            className="hero-switcher"
+            role="group"
+            aria-label="Switch featured Ayurvedic formulation"
+          >
             {featuredList.map((item) => {
               const active = item.id === activeProduct.id;
               return (
@@ -126,9 +146,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <button
               type="button"
               className="btn btn-ghost-dark btn-sm"
-              onClick={() => onOpenProduct(activeProduct, true)}
+              onClick={() => onOpenProduct(activeProduct)}
             >
-              Inspect Ingredients &amp; Details
+              View Herbs &amp; Details
             </button>
             <button
               type="button"
