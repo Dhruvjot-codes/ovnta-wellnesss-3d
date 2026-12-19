@@ -1,23 +1,29 @@
-# OVNTA Wellnesss — Authentic Ayurvedic Storefront
+# OVNTA Wellnesss — Frontend Storefront
 
-Customer-ready frontend storefront for **OVNTA Wellnesss** (*Nature se Future tak*), showcasing real-life Ayurvedic craftsmanship, editorial herbal & product photography, full 22-product bilingual catalog, Botanical Intelligence Atlas, cart & coupon management, and a backend-ready service layer.
+Customer-ready frontend storefront for **OVNTA Wellnesss** (*Nature se Future tak*), located in `ovanta_frontend/`.
 
-## Features
-
-- **Real-Life Ayurvedic Craft & Specialty Gallery (`src/components/StudioSection.tsx`)**: Documentary photography of experienced Ayurvedic Vaidyas and herbal formulation alongside interactive specialty & herb views for all 22 formulations.
-- **22-Product Bilingual Catalog (`src/data/catalog.ts`)**: Authentic Hindi formulation details paired with executive English summaries across 12 wellness categories.
-- **Botanical Intelligence Atlas (`src/components/BotanicalAtlas.tsx`)**: Filter formulations by signature Ayurvedic herbs (Ashwagandha, Giloy, Tulsi, Amla, Triphala, Shatavari, Arjuna Bark, Shudh Shilajit).
-- **Backend-Ready Service Layer (`src/services/storeApi.ts`)**: Typed persistence layer with `// BACKEND_HOOK:` markers ready to connect REST/GraphQL endpoints and Razorpay payments.
-
-## Local Development
-
-```bash
+## Client Storefront (`ovanta_frontend/`)
+```powershell
+cd ovanta_frontend
 npm install
-npm run dev
+npm run dev     # local preview at http://localhost:5173
+npm run build   # production frontend bundle
 ```
 
-## Production Build
+## Local Product Admin Studio (Gitignored)
+For internal product creation, MRP/price updates, photo uploads, and description editing, `ovanta_frontend/admin/` and `ovanta_backend/` are kept locally (gitignored) and automatically sync edits into `ovanta_frontend/src/data/products.json` and `ovanta_frontend/public/images/`:
 
-```bash
-npm run build
-```
+1. Start `ovanta_backend` on port `5000`:
+   ```powershell
+   cd ovanta_backend
+   npm install
+   npm start
+   ```
+2. Start `ovanta_frontend` on port `5173`:
+   ```powershell
+   cd ovanta_frontend
+   npm run dev
+   ```
+3. Open `http://localhost:5173/admin/` and sign in with:
+   - **Email**: `admin@ovntawellness.com`
+   - **Password**: `Ovnta@2026#Admin`
