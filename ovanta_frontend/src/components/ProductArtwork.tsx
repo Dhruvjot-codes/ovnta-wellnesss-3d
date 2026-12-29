@@ -1,5 +1,6 @@
 import React from 'react';
 import type { Product } from '../types';
+import { ResilientImage } from './ResilientImage';
 
 interface ProductArtworkProps {
   product: Product;
@@ -196,13 +197,14 @@ export const ProductArtwork: React.FC<ProductArtworkProps> = ({
 }) => {
   if (product.image) {
     return (
-      <img
+      <ResilientImage
         src={product.image}
         alt={`${product.name} (${product.size}) by OVNTA Wellnesss`}
         className={className}
         width={600}
         height={450}
         loading={priority ? 'eager' : 'lazy'}
+        decoding="async"
         fetchPriority={priority ? 'high' : 'auto'}
       />
     );

@@ -111,7 +111,7 @@ export const WishlistOrdersModal: React.FC<WishlistOrdersModalProps> = ({
                       {p.name}
                     </button>
                     <small>
-                      {p.size} · {formatINR(p.price)}
+                      {p.size} · MRP {formatINR(p.mrp || p.price)}
                     </small>
                   </div>
                   <div className="aux-actions">

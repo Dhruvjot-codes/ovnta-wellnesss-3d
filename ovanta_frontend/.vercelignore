@@ -1,0 +1,12 @@
+.env
+.env.*
+.env*
+!.env.deploy.example
+!.env.vercel.example
+admin/
+scripts/
+node_modules/
+dist/
+.vercel/
+*.log
+*.zip

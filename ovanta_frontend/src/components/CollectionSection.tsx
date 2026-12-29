@@ -2,8 +2,9 @@ import React, { useRef } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { Category, Product } from '../types';
 import { ProductCard } from './ProductCard';
-import { ProductArtwork } from './ProductArtwork';
-import { formatINR } from '../services/storeApi';
+import { ResilientImage } from './ResilientImage';
+import { useThumbAtlas, type ThumbAtlas } from '../data/thumbAtlas';
+import { useTranslation } from '../i18n/LanguageContext';
 
 export type SortOption = 'featured' | 'best' | 'low' | 'high' | 'az' | 'new';
 
@@ -26,20 +27,20 @@ interface CollectionSectionProps {
   onSetQty: (id: string, qty: number) => void;
 }
 
-const CATEGORY_VISUALS: Record<string, { hi: string; en: string; img: string }> = {
-  all: { hi: 'सभी उत्पाद', en: 'All Formulations', img: '/images/ayurvedic-medicines-herbs.jpg' },
-  'Liver & Digestion': { hi: 'लिवर व पाचन', en: 'Liver & Digestion', img: '/images/cat-liver.jpg' },
-  'Heart Care': { hi: 'हृदय स्वास्थ्य', en: 'Heart Care', img: '/images/cat-heart.jpg' },
-  'Joint & Bone Care': { hi: 'जोड़ों का स्वास्थ्य', en: 'Joint & Bone Care', img: '/images/cat-joint.jpg' },
-  "Men's Health": { hi: 'पुरुष स्वास्थ्य', en: "Men's Health", img: '/images/cat-men.jpg' },
-  'Kidney & Urinary': { hi: 'किडनी व मूत्र', en: 'Kidney & Urinary', img: '/images/cat-kidney.jpg' },
-  'Weight Care': { hi: 'वजन नियंत्रण', en: 'Weight Care', img: '/images/cat-weight.jpg' },
-  'Respiratory Care': { hi: 'श्वसन स्वास्थ्य', en: 'Respiratory Care', img: '/images/cat-respiratory.jpg' },
-  'Energy & Mind': { hi: 'ऊर्जा व मस्तिष्क', en: 'Energy & Mind', img: '/images/guide-article-mind.jpg' },
-  'Thyroid & Glands': { hi: 'थायरॉइड व ग्रंथि', en: 'Thyroid & Glands', img: '/images/cat-women.jpg' },
-  'Hair Care': { hi: 'बालों की देखभाल', en: 'Hair Care', img: '/images/cat-hair.jpg' },
-  'Eye & Oral Care': { hi: 'आँख व मुख', en: 'Eye & Oral Care', img: '/images/cat-eye-oral.jpg' },
-  Combos: { hi: 'फैमिली कॉम्बो', en: 'Combos & Packs', img: '/images/process-delivery.jpg' },
+const CATEGORY_VISUALS: Record<string, { hi: string; en: string; img?: string; thumbKey?: keyof ThumbAtlas }> = {
+  all: { hi: 'सभी प्रोडक्ट्स', en: 'All Formulations', img: '/images/ayurvedic-medicines-herbs.webp' },
+  'Liver & Digestion': { hi: 'लिवर और पेट', en: 'Liver & Digestion', thumbKey: 'catLiver' },
+  'Heart Care': { hi: 'दिल की सेहत', en: 'Heart Care', thumbKey: 'catHeart' },
+  'Joint & Bone Care': { hi: 'जोड़ों का दर्द', en: 'Joint & Bone Care', thumbKey: 'catJoint' },
+  "Men's Health": { hi: 'पुरुषों की सेहत', en: "Men's Health", thumbKey: 'catMen' },
+  'Kidney & Urinary': { hi: 'किडनी और पेशाब', en: 'Kidney & Urinary', thumbKey: 'catKidney' },
+  'Weight Care': { hi: 'वज़न कंट्रोल', en: 'Weight Care', thumbKey: 'catWeight' },
+  'Respiratory Care': { hi: 'सांस और गला', en: 'Respiratory Care', thumbKey: 'catRespiratory' },
+  'Energy & Mind': { hi: 'ताकत और दिमाग', en: 'Energy & Mind', img: '/images/guide-article-mind.webp' },
+  'Thyroid & Glands': { hi: 'थायरॉइड देखभाल', en: 'Thyroid & Glands', thumbKey: 'catWomen' },
+  'Hair Care': { hi: 'बालों की देखभाल', en: 'Hair Care', thumbKey: 'catHair' },
+  'Eye & Oral Care': { hi: 'आंख और दांत', en: 'Eye & Oral Care', thumbKey: 'catEyeOral' },
+  Combos: { hi: 'फैमिली कॉम्बो', en: 'Combos & Packs', thumbKey: 'processDelivery' },
 };
 
 export const CollectionSection: React.FC<CollectionSectionProps> = ({
@@ -61,8 +62,9 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
   onSetQty,
 }) => {
   const railRef = useRef<HTMLDivElement>(null);
-  const dailyCombo = allProducts.find((p) => p.id === 'daily-care-combo');
-  const familyPack = allProducts.find((p) => p.id === 'family-wellness-pack');
+  const { lang, t } = useTranslation();
+  const thumbs = useThumbAtlas();
+  const comboProducts = allProducts.filter((p) => p.cat === 'Combos');
 
   const scrollRail = (dir: -1 | 1) => {
     const el = railRef.current;
@@ -73,18 +75,15 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
   return (
     <section id="collection" className="section collection-section">
       <div className="container">
-        <div className="section-head">
+        <div className="section-head" data-reveal="up">
           <div>
-            <span className="eyebrow">Shop by Wellness Need</span>
-            <h2>The OVNTA Formulation Collection</h2>
-            <p>
-              Select a wellness focus below, view its real Ayurvedic herbs &amp;
-              specialty, or add directly to your bag.
-            </p>
+            <span className="eyebrow">{t.collection.eyebrow}</span>
+            <h2>{t.collection.title}</h2>
+            <p>{t.collection.subtitle}</p>
           </div>
           <div className="sort-wrap">
             <label htmlFor="collection-sort" className="sort-label">
-              Sort by
+              {t.collection.sortBy}
             </label>
             <select
               id="collection-sort"
@@ -92,12 +91,12 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
               value={sortBy}
               onChange={(e) => onSortChange(e.target.value as SortOption)}
             >
-              <option value="featured">Featured</option>
-              <option value="best">Best Sellers</option>
-              <option value="new">Newest Launches</option>
-              <option value="low">Price: Low to High</option>
-              <option value="high">Price: High to Low</option>
-              <option value="az">Name: A to Z</option>
+              <option value="featured">{t.collection.sortOptions.featured}</option>
+              <option value="best">{t.collection.sortOptions.best}</option>
+              <option value="new">{t.collection.sortOptions.new}</option>
+              <option value="low">{t.collection.sortOptions.low}</option>
+              <option value="high">{t.collection.sortOptions.high}</option>
+              <option value="az">{t.collection.sortOptions.az}</option>
             </select>
           </div>
         </div>
@@ -120,6 +119,7 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
           >
             {categories.map((cat) => {
               const visual = CATEGORY_VISUALS[cat.id] || CATEGORY_VISUALS.all;
+              const loc = t.collection.categories[cat.id];
               const active = selectedCategory === cat.id;
               return (
                 <button
@@ -131,18 +131,29 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
                   onClick={() => onSelectCategory(cat.id)}
                 >
                   <div className="visual-topic-img">
-                    <img
-                      src={visual.img}
-                      alt={visual.en}
-                      width={136}
-                      height={92}
-                      loading="lazy"
-                    />
+                    {visual.thumbKey ? (
+                      <img
+                        src={thumbs[visual.thumbKey]}
+                        alt={loc ? loc.label : visual.en}
+                        width={136}
+                        height={92}
+                        decoding="async"
+                      />
+                    ) : (
+                      <ResilientImage
+                        src={visual.img!}
+                        alt={loc ? loc.label : visual.en}
+                        width={136}
+                        height={92}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
                   </div>
                   <div className="visual-topic-foot">
                     <div className="visual-topic-labels">
-                      <strong lang="hi">{visual.hi}</strong>
-                      <span>{visual.en}</span>
+                      <strong lang={lang}>{loc ? loc.label : visual.hi}</strong>
+                      <span>{loc ? loc.sub : visual.en}</span>
                     </div>
                     <span className="visual-topic-arrow" aria-hidden="true">
                       <ArrowRight size={13} />
@@ -174,7 +185,7 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
                 className="active-filter-chip"
                 onClick={() => onSelectCategory('all')}
               >
-                <span>Category: {selectedCategory}</span>
+                <span>{selectedCategory}</span>
                 <X size={13} aria-hidden="true" />
               </button>
             )}
@@ -184,7 +195,7 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
                 className="active-filter-chip"
                 onClick={onClearHerb}
               >
-                <span>Botanical: {selectedHerb}</span>
+                <span>{t.collection.botanicalFilter}: {selectedHerb}</span>
                 <X size={13} aria-hidden="true" />
               </button>
             )}
@@ -194,7 +205,7 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
                 className="active-filter-chip"
                 onClick={onClearSearch}
               >
-                <span>Search: “{searchQuery}”</span>
+                <span>{t.collection.searchFilter}: “{searchQuery}”</span>
                 <X size={13} aria-hidden="true" />
               </button>
             )}
@@ -203,12 +214,13 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
 
         {products.length > 0 ? (
           <div className="products-grid">
-            {products.map((product) => (
+            {products.map((product, idx) => (
               <ProductCard
                 key={product.id}
                 product={product}
                 qtyInCart={getQty(product.id)}
                 isWishlisted={wishlist.includes(product.id)}
+                priority={idx < 8}
                 onOpenProduct={onOpenProduct}
                 onToggleWishlist={onToggleWishlist}
                 onSetQty={onSetQty}
@@ -217,8 +229,8 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
           </div>
         ) : (
           <div className="empty-state">
-            <h3>No formulations match this filter</h3>
-            <p>Try clearing your search or switching back to all formulations.</p>
+            <h3>{t.collection.emptyTitle}</h3>
+            <p>{t.collection.emptyDesc}</p>
             <button
               type="button"
               className="btn btn-primary"
@@ -228,77 +240,31 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
                 onClearSearch();
               }}
             >
-              Show All {allProducts.length} Formulations
+              {t.collection.showAllPrefix} ({allProducts.length})
             </button>
           </div>
         )}
 
-        {dailyCombo && familyPack && (
-          <div className="combos-showcase">
-            <div className="combo-banner combo-banner--emerald">
-              <div className="combo-copy">
-                <span className="combo-tag">
-                  Save {formatINR(dailyCombo.mrp - dailyCombo.price)}
-                </span>
-                <h3>{dailyCombo.name}</h3>
-                <p>{dailyCombo.enShort}</p>
-                <div className="combo-price-row">
-                  <strong>{formatINR(dailyCombo.price)}</strong>
-                  <s>{formatINR(dailyCombo.mrp)}</s>
-                </div>
-                <div className="combo-actions">
-                  <button
-                    type="button"
-                    className="btn btn-gold btn-sm"
-                    onClick={() => onSetQty(dailyCombo.id, getQty(dailyCombo.id) + 1)}
-                  >
-                    Add Bundle to Bag
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-outline-light btn-sm"
-                    onClick={() => onOpenProduct(dailyCombo)}
-                  >
-                    View Combo Herbs
-                  </button>
-                </div>
-              </div>
-              <div className="combo-art">
-                <ProductArtwork product={dailyCombo} className="combo-img" />
+        {comboProducts.length > 0 && (
+          <div className="combos-showcase-section">
+            <div className="section-head combos-head">
+              <div>
+                <span className="eyebrow">{t.collection.combosEyebrow}</span>
+                <h3>{t.collection.combosTitle}</h3>
               </div>
             </div>
-
-            <div className="combo-banner combo-banner--gold">
-              <div className="combo-copy">
-                <span className="combo-tag combo-tag--dark">
-                  Best Value · Save {formatINR(familyPack.mrp - familyPack.price)}
-                </span>
-                <h3>{familyPack.name}</h3>
-                <p>{familyPack.enShort}</p>
-                <div className="combo-price-row">
-                  <strong>{formatINR(familyPack.price)}</strong>
-                  <s>{formatINR(familyPack.mrp)}</s>
-                </div>
-                <div className="combo-actions">
-                  <button
-                    type="button"
-                    className="btn btn-primary btn-sm"
-                    onClick={() => onSetQty(familyPack.id, getQty(familyPack.id) + 1)}
-                  >
-                    Add Family Pack
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-ghost-dark btn-sm"
-                    onClick={() => onOpenProduct(familyPack)}
-                  >
-                    View Pack Details
-                  </button>
-                </div>
-              </div>
-              <div className="combo-art">
-                <ProductArtwork product={familyPack} className="combo-img" />
-              </div>
+            <div className="combos-cards-grid">
+              {comboProducts.map((combo) => (
+                <ProductCard
+                  key={combo.id}
+                  product={combo}
+                  qtyInCart={getQty(combo.id)}
+                  isWishlisted={wishlist.includes(combo.id)}
+                  onOpenProduct={onOpenProduct}
+                  onToggleWishlist={onToggleWishlist}
+                  onSetQty={onSetQty}
+                />
+              ))}
             </div>
           </div>
         )}

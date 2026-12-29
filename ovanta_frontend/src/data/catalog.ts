@@ -193,9 +193,9 @@ export const REVIEWS: Review[] = [
     id: 'rev-4',
     author: 'Gurpreet B.',
     city: 'Amritsar',
-    productName: 'Family Wellness Pack',
+    productName: 'Family Care Pack',
     rating: 5,
-    quote: 'The 4-bottle bundle saved us almost ₹600 and came with free shipping. Very presentable box for parents.',
+    quote: 'The 4-bottle family bundle covers our daily routine in one clean box with free shipping. Very presentable pack for parents.',
     verifiedLabel: 'Sample review',
   },
   {

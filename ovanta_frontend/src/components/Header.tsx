@@ -1,15 +1,21 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
   ChevronDown,
+  Globe,
   Heart,
+  LogIn,
   Menu,
+  Package,
   Search,
   ShoppingCart,
-  User,
+  UserPlus,
   X,
 } from 'lucide-react';
 import type { Category, Product } from '../types';
+import { PORTAL_URLS } from '../data/portalConfig';
 import { formatINR } from '../services/storeApi';
+import { LANG_OPTIONS, useTranslation } from '../i18n/LanguageContext';
+import { ResilientImage } from './ResilientImage';
 
 interface HeaderProps {
   products: Product[];
@@ -24,8 +30,6 @@ interface HeaderProps {
   onOpenCart: () => void;
   onOpenWishlist: () => void;
   onOpenOrders: () => void;
-  onOpenBusiness: (tab?: 'dashboard' | 'join' | 'login') => void;
-  onOpenRewards: () => void;
 }
 
 export const Header: React.FC<HeaderProps> = ({
@@ -41,13 +45,12 @@ export const Header: React.FC<HeaderProps> = ({
   onOpenCart,
   onOpenWishlist,
   onOpenOrders,
-  onOpenBusiness,
-  onOpenRewards,
 }) => {
   const [activeNav, setActiveNav] = useState<string>('home');
   const [productsMenuOpen, setProductsMenuOpen] = useState(false);
   const [searchFocused, setSearchFocused] = useState(false);
   const [searchExpanded, setSearchExpanded] = useState(false);
+  const { lang, setLang, t } = useTranslation();
   const drawerRef = useRef<HTMLDialogElement>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const dropdownWrapRef = useRef<HTMLLIElement>(null);
@@ -115,7 +118,7 @@ export const Header: React.FC<HeaderProps> = ({
   return (
     <>
       <a href="#main-content" className="skip-link">
-        Skip to main content
+        {t.nav.skip}
       </a>
 
       <header className="site-header site-header--scalloped">
@@ -124,7 +127,7 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               className="icon-btn mobile-menu-btn"
-              aria-label="Open navigation menu"
+              aria-label={t.nav.menuLabel}
               aria-expanded={drawerOpen}
               aria-controls="mobile-nav-drawer"
               onClick={openDrawer}
@@ -138,11 +141,11 @@ export const Header: React.FC<HeaderProps> = ({
               aria-label="OVNTA Wellnesss home"
               onClick={() => setActiveNav('home')}
             >
-              <img
-                src="/images/logo-header.png"
-                alt="OVNTA Wellnesss — Nature se Future tak"
-                width={245}
-                height={86}
+              <ResilientImage
+                src="/images/logo-header.webp"
+                alt="OVNTA™ Wellnesss — Nature se Future tak"
+                width={274}
+                height={84}
                 fetchPriority="high"
               />
             </a>
@@ -156,7 +159,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className={activeNav === 'home' ? 'is-active' : ''}
                   onClick={() => setActiveNav('home')}
                 >
-                  Home
+                  {t.nav.home}
                 </a>
               </li>
               <li>
@@ -165,7 +168,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className={activeNav === 'about' ? 'is-active' : ''}
                   onClick={() => setActiveNav('about')}
                 >
-                  About Us
+                  {t.nav.about}
                 </a>
               </li>
               <li ref={dropdownWrapRef} className="nav-dropdown-item">
@@ -175,23 +178,26 @@ export const Header: React.FC<HeaderProps> = ({
                   aria-expanded={productsMenuOpen}
                   onClick={() => setProductsMenuOpen((v) => !v)}
                 >
-                  <span>Products</span>
+                  <span>{t.nav.products}</span>
                   <ChevronDown size={15} aria-hidden="true" />
                 </button>
                 {productsMenuOpen && (
                   <div className="nav-mega-menu" role="menu">
-                    {categories.slice(0, 8).map((cat) => (
-                      <button
-                        key={cat.id}
-                        type="button"
-                        role="menuitem"
-                        className="nav-mega-item"
-                        onClick={() => jumpToCategory(cat.id)}
-                      >
-                        <strong>{cat.name}</strong>
-                        <small>{cat.tagline}</small>
-                      </button>
-                    ))}
+                    {categories.slice(0, 8).map((cat) => {
+                      const loc = t.collection.categories[cat.id];
+                      return (
+                        <button
+                          key={cat.id}
+                          type="button"
+                          role="menuitem"
+                          className="nav-mega-item"
+                          onClick={() => jumpToCategory(cat.id)}
+                        >
+                          <strong>{loc ? loc.label : cat.name}</strong>
+                          <small>{loc ? loc.sub : cat.tagline}</small>
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
               </li>
@@ -201,32 +207,17 @@ export const Header: React.FC<HeaderProps> = ({
                   className={activeNav === 'guide' ? 'is-active' : ''}
                   onClick={() => setActiveNav('guide')}
                 >
-                  Wellness Guide
+                  {t.nav.guide}
                 </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  className={`nav-link-btn ${activeNav === 'business' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setActiveNav('business');
-                    onOpenBusiness('dashboard');
-                  }}
+                <a
+                  href="#achievers"
+                  className={activeNav === 'achievers' ? 'is-active' : ''}
+                  onClick={() => setActiveNav('achievers')}
                 >
-                  Business
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className={`nav-link-btn ${activeNav === 'rewards' ? 'is-active' : ''}`}
-                  onClick={() => {
-                    setActiveNav('rewards');
-                    onOpenRewards();
-                  }}
-                >
-                  Rewards
-                </button>
+                  {t.nav.achievers}
+                </a>
               </li>
               <li>
                 <a
@@ -234,13 +225,28 @@ export const Header: React.FC<HeaderProps> = ({
                   className={activeNav === 'contact' ? 'is-active' : ''}
                   onClick={() => setActiveNav('contact')}
                 >
-                  Contact
+                  {t.nav.contact}
                 </a>
               </li>
             </ul>
           </nav>
 
           <div className="header-actions header-actions--ref">
+            <div className="lang-switcher" role="group" aria-label={t.nav.langLabel}>
+              <Globe size={13} className="lang-globe-ic" aria-hidden="true" />
+              {LANG_OPTIONS.map((opt) => (
+                <button
+                  key={opt.code}
+                  type="button"
+                  className={`lang-pill-btn ${lang === opt.code ? 'is-active' : ''}`}
+                  aria-pressed={lang === opt.code}
+                  title={`${opt.englishLabel} (${opt.nativeLabel})`}
+                  onClick={() => setLang(opt.code)}
+                >
+                  {opt.short}
+                </button>
+              ))}
+            </div>
             <search className={`header-search-wrap ${searchExpanded ? 'is-expanded' : ''}`}>
               {searchExpanded ? (
                 <form className="header-search" onSubmit={handleSearchSubmit}>
@@ -313,7 +319,7 @@ export const Header: React.FC<HeaderProps> = ({
                           {p.cat} · {p.size}
                         </small>
                       </span>
-                      <span className="search-hit-price">{formatINR(p.price)}</span>
+                      <span className="search-hit-price">{formatINR(p.mrp || p.price)}</span>
                     </button>
                   ))}
                 </div>
@@ -335,19 +341,37 @@ export const Header: React.FC<HeaderProps> = ({
               className="icon-btn"
               onClick={onOpenOrders}
               aria-label={`My orders (${ordersCount})`}
+              title={t.nav.ordersLabel}
             >
-              <User size={20} aria-hidden="true" />
+              <Package size={19} aria-hidden="true" />
               {ordersCount > 0 && <span className="badge-count">{ordersCount}</span>}
             </button>
+
+            <div className="portal-auth-group">
+              <a
+                href={PORTAL_URLS.login}
+                className="portal-auth-link"
+              >
+                <LogIn size={14} aria-hidden="true" />
+                <span>{t.nav.login}</span>
+              </a>
+              <a
+                href={PORTAL_URLS.register}
+                className="portal-auth-link portal-auth-link--register"
+              >
+                <UserPlus size={14} aria-hidden="true" />
+                <span>{t.nav.register}</span>
+              </a>
+            </div>
 
             <button
               type="button"
               className="shop-now-pill"
               onClick={onOpenCart}
-              aria-label={`Shop Now / Open Bag (${cartCount} items)`}
+              aria-label={`${t.nav.shopNow} (${cartCount})`}
             >
               <ShoppingCart size={17} aria-hidden="true" />
-              <span>Shop Now</span>
+              <span>{t.nav.shopNow}</span>
               {cartCount > 0 && <span className="cart-pill">{cartCount}</span>}
             </button>
           </div>
@@ -356,7 +380,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Scalloped white curve beneath left logo + animated Gold outline */}
         <svg
           className="header-scallop-svg"
-          viewBox="0 0 1440 38"
+          viewBox="0 0 1440 44"
           preserveAspectRatio="none"
           aria-hidden="true"
         >
@@ -373,19 +397,19 @@ export const Header: React.FC<HeaderProps> = ({
             </linearGradient>
           </defs>
           <path
-            d="M0,0 L1440,0 L1440,2 L418,2 C370,2 344,34 246,35 C138,36 46,30 0,16 Z"
+            d="M0,0 L1440,0 L1440,2 L470,2 C416,2 390,41 275,42 C152,43 52,36 0,18 Z"
             fill="#ffffff"
           />
           <path
-            d="M0,16 C46,30 138,36 246,35 C344,34 370,2 418,2 L1440,2"
+            d="M0,18 C52,36 152,43 275,42 C390,41 416,2 470,2 L1440,2"
             fill="none"
             stroke="url(#navGoldLine)"
-            strokeWidth="2.5"
+            strokeWidth="2.6"
             strokeLinecap="round"
           />
           <path
             className="nav-gold-shimmer"
-            d="M0,16 C46,30 138,36 246,35 C344,34 370,2 418,2 L1440,2"
+            d="M0,18 C52,36 152,43 275,42 C390,41 416,2 470,2 L1440,2"
             fill="none"
             stroke="url(#navGoldShimmer)"
             strokeWidth="3.2"
@@ -406,7 +430,7 @@ export const Header: React.FC<HeaderProps> = ({
       >
         <div className="nav-drawer-sheet">
           <div className="nav-drawer-top">
-            <img src="/images/logo-header.png" alt="OVNTA Wellnesss" width={200} height={70} />
+            <ResilientImage src="/images/logo-header.webp" alt="OVNTA Wellnesss" width={200} height={70} />
             <button
               type="button"
               className="icon-btn"
@@ -435,51 +459,48 @@ export const Header: React.FC<HeaderProps> = ({
                 type="search"
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                placeholder="Search products…"
+                placeholder={t.nav.searchPlaceholder}
               />
             </form>
+            <div className="mobile-lang-row" role="group" aria-label={t.nav.langLabel}>
+              {LANG_OPTIONS.map((opt) => (
+                <button
+                  key={opt.code}
+                  type="button"
+                  className={`mobile-lang-btn ${lang === opt.code ? 'is-active' : ''}`}
+                  aria-pressed={lang === opt.code}
+                  onClick={() => setLang(opt.code)}
+                >
+                  {opt.nativeLabel}
+                </button>
+              ))}
+            </div>
+            <div className="mobile-auth-row">
+              <a
+                href={PORTAL_URLS.login}
+                className="mobile-auth-btn"
+                onClick={closeDrawer}
+              >
+                <LogIn size={15} aria-hidden="true" />
+                <span>{t.nav.login}</span>
+              </a>
+              <a
+                href={PORTAL_URLS.register}
+                className="mobile-auth-btn mobile-auth-btn--register"
+                onClick={closeDrawer}
+              >
+                <UserPlus size={15} aria-hidden="true" />
+                <span>{t.nav.register}</span>
+              </a>
+            </div>
             <ul className="mobile-nav-list">
-              <li><a href="#top" onClick={closeDrawer}>Home</a></li>
-              <li><a href="#our-story" onClick={closeDrawer}>About Us</a></li>
-              <li><a href="#collection" onClick={closeDrawer}>Products</a></li>
-              <li><a href="#botanicals" onClick={closeDrawer}>Wellness Guide</a></li>
-              <li>
-                <button
-                  type="button"
-                  className="mobile-drawer-action"
-                  onClick={() => {
-                    closeDrawer();
-                    onOpenBusiness('dashboard');
-                  }}
-                >
-                  Business Dashboard
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className="mobile-drawer-action"
-                  onClick={() => {
-                    closeDrawer();
-                    onOpenBusiness('join');
-                  }}
-                >
-                  Join Business (Submit Query)
-                </button>
-              </li>
-              <li>
-                <button
-                  type="button"
-                  className="mobile-drawer-action"
-                  onClick={() => {
-                    closeDrawer();
-                    onOpenRewards();
-                  }}
-                >
-                  OVNTA Rewards
-                </button>
-              </li>
-              <li><a href="#contact" onClick={closeDrawer}>Contact</a></li>
+              <li><a href="#top" onClick={closeDrawer}>{t.nav.home}</a></li>
+              <li><a href="#our-story" onClick={closeDrawer}>{t.nav.about}</a></li>
+              <li><a href="#founders" onClick={closeDrawer}>{t.nav.founders}</a></li>
+              <li><a href="#collection" onClick={closeDrawer}>{t.nav.products}</a></li>
+              <li><a href="#botanicals" onClick={closeDrawer}>{t.nav.guide}</a></li>
+              <li><a href="#achievers" onClick={closeDrawer}>{t.nav.achievers}</a></li>
+              <li><a href="#contact" onClick={closeDrawer}>{t.nav.contact}</a></li>
             </ul>
           </nav>
 

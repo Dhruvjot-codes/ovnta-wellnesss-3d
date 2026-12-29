@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:server": "node scripts/check-backend.mjs",
+    "deploy": "npm run build && node --dns-result-order=ipv4first scripts/deploy.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",
@@ -17,6 +19,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "basic-ftp": "^6.2.8",
     "typescript": "^5.7.2",
     "vite": "^6.0.5"
   }

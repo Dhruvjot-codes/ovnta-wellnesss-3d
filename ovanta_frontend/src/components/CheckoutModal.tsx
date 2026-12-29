@@ -309,7 +309,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     <span>
                       {product.name} × {qty}
                     </span>
-                    <strong>{formatINR(product.price * qty)}</strong>
+                    <strong>{formatINR((product.mrp || product.price) * qty)}</strong>
                   </li>
                 ))}
               </ul>

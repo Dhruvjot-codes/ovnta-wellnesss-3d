@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   CATEGORIES,
-  PRODUCTS as INITIAL_PRODUCTS,
+  PRODUCTS,
 } from './data/catalog';
 import { calculateCartTotals, storeApi } from './services/storeApi';
 import type { CartItem, Order, Product } from './types';
@@ -15,18 +15,25 @@ import {
   OffersAndStory,
   ReviewsSection,
 } from './components/StoryReviewsFaqContact';
-import { ProductModal } from './components/ProductModal';
-import { CartDrawer } from './components/CartDrawer';
-import { CheckoutModal } from './components/CheckoutModal';
-import { WishlistOrdersModal } from './components/WishlistOrdersModal';
-import {
-  BusinessPortalModal,
-  type BusinessModalTab,
-} from './components/BusinessPortalModal';
-import { RewardsModal } from './components/RewardsModal';
+import { BoundaryLeaves } from './components/BoundaryLeaves';
+import { useScrollChoreography } from './hooks/useScrollChoreography';
+import { useTranslation } from './i18n/LanguageContext';
+
+const ProductModal = lazy(() =>
+  import('./components/ProductModal').then((m) => ({ default: m.ProductModal }))
+);
+const CartDrawer = lazy(() =>
+  import('./components/CartDrawer').then((m) => ({ default: m.CartDrawer }))
+);
+const CheckoutModal = lazy(() =>
+  import('./components/CheckoutModal').then((m) => ({ default: m.CheckoutModal }))
+);
+const WishlistOrdersModal = lazy(() =>
+  import('./components/WishlistOrdersModal').then((m) => ({ default: m.WishlistOrdersModal }))
+);
 
 export const App: React.FC = () => {
-  const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
+  const products = PRODUCTS;
 
   const [cart, setCart] = useState<CartItem[]>(() => storeApi.loadCart());
   const [wishlist, setWishlist] = useState<string[]>(() => storeApi.loadWishlist());
@@ -42,30 +49,13 @@ export const App: React.FC = () => {
   const [cartOpen, setCartOpen] = useState(false);
   const [checkoutOpen, setCheckoutOpen] = useState(false);
   const [auxModal, setAuxModal] = useState<'wishlist' | 'orders' | null>(null);
-  const [businessOpen, setBusinessOpen] = useState(false);
-  const [businessTab, setBusinessTab] = useState<BusinessModalTab>('dashboard');
-  const [rewardsOpen, setRewardsOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string>('');
+  const { t } = useTranslation();
 
-  const openBusiness = useCallback((tab: BusinessModalTab = 'dashboard') => {
-    setBusinessTab(tab);
-    setBusinessOpen(true);
-  }, []);
+  useScrollChoreography();
 
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
-  }, []);
-
-  useEffect(() => {
-    let mounted = true;
-    storeApi.fetchLiveProducts().then(({ products: live, fromBackend }) => {
-      if (mounted && fromBackend) {
-        setProducts(live);
-      }
-    });
-    return () => {
-      mounted = false;
-    };
   }, []);
 
   useEffect(() => {
@@ -190,8 +180,6 @@ export const App: React.FC = () => {
         onOpenCart={() => setCartOpen(true)}
         onOpenWishlist={() => setAuxModal('wishlist')}
         onOpenOrders={() => setAuxModal('orders')}
-        onOpenBusiness={(tab) => openBusiness(tab)}
-        onOpenRewards={() => setRewardsOpen(true)}
       />
 
       <main id="main-content">
@@ -201,9 +189,13 @@ export const App: React.FC = () => {
           onAddToCart={(id) => addToCart(id, 1)}
         />
 
+        <BoundaryLeaves variant="neem-tulsi" />
+
         <WhyAyurvedaSection
           onSelectCategory={(catId) => setSelectedCategory(catId)}
         />
+
+        <BoundaryLeaves variant="amla-ashwa" />
 
         <CollectionSection
           products={filteredProducts}
@@ -226,88 +218,79 @@ export const App: React.FC = () => {
             setQty(id, nextQty);
             if (prev === 0 && nextQty > 0) {
               const p = products.find((x) => x.id === id);
-              if (p) showToast(`${p.name} added to bag`);
+              if (p) showToast(`${p.name} ${t.product.addedSuffix}`);
             }
           }}
         />
+
+        <BoundaryLeaves variant="brahmi-haldi" />
 
         <WellnessGuideSection
           onSelectCategory={(catId) => setSelectedCategory(catId)}
         />
 
-        <OffersAndStory
-          onToast={showToast}
-          onOpenBusiness={(tab) => openBusiness(tab)}
-        />
+        <BoundaryLeaves variant="giloy-moringa" />
+
+        <OffersAndStory onToast={showToast} />
         <ReviewsSection />
         <FaqAndContactSection onToast={showToast} />
       </main>
 
-      <ProductModal
-        product={modalProduct}
-        isWishlisted={
-          modalProduct ? wishlist.includes(modalProduct.id) : false
-        }
-        onClose={() => setModalProduct(null)}
-        onAddToCart={addToCart}
-        onBuyNow={handleBuyNow}
-        onToggleWishlist={toggleWishlist}
-      />
+      <Suspense fallback={null}>
+        {modalProduct && (
+          <ProductModal
+            product={modalProduct}
+            isWishlisted={wishlist.includes(modalProduct.id)}
+            onClose={() => setModalProduct(null)}
+            onAddToCart={addToCart}
+            onBuyNow={handleBuyNow}
+            onToggleWishlist={toggleWishlist}
+          />
+        )}
 
-      <CartDrawer
-        open={cartOpen}
-        cart={cart}
-        products={products}
-        couponCode={couponCode}
-        onClose={() => setCartOpen(false)}
-        onSetQty={setQty}
-        onApplyCoupon={(code) => {
-          setCouponCode(code);
-          showToast(`Coupon ${code} applied`);
-        }}
-        onCheckout={() => {
-          setCartOpen(false);
-          setCheckoutOpen(true);
-        }}
-      />
+        {cartOpen && (
+          <CartDrawer
+            open={cartOpen}
+            cart={cart}
+            products={products}
+            couponCode={couponCode}
+            onClose={() => setCartOpen(false)}
+            onSetQty={setQty}
+            onApplyCoupon={(code) => {
+              setCouponCode(code);
+              showToast(`Coupon ${code} applied`);
+            }}
+            onCheckout={() => {
+              setCartOpen(false);
+              setCheckoutOpen(true);
+            }}
+          />
+        )}
 
-      <CheckoutModal
-        open={checkoutOpen}
-        cart={cart}
-        products={products}
-        couponCode={couponCode}
-        onClose={() => setCheckoutOpen(false)}
-        onOrderSuccess={handleOrderSuccess}
-      />
+        {checkoutOpen && (
+          <CheckoutModal
+            open={checkoutOpen}
+            cart={cart}
+            products={products}
+            couponCode={couponCode}
+            onClose={() => setCheckoutOpen(false)}
+            onOrderSuccess={handleOrderSuccess}
+          />
+        )}
 
-      <WishlistOrdersModal
-        mode={auxModal}
-        products={products}
-        wishlist={wishlist}
-        orders={orders}
-        onClose={() => setAuxModal(null)}
-        onAddToCart={(id) => addToCart(id, 1)}
-        onToggleWishlist={toggleWishlist}
-        onOpenProduct={(p) => setModalProduct(p)}
-      />
-
-      <BusinessPortalModal
-        open={businessOpen}
-        initialTab={businessTab}
-        onClose={() => setBusinessOpen(false)}
-        onToast={showToast}
-      />
-
-      <RewardsModal
-        open={rewardsOpen}
-        orders={orders}
-        wishlistCount={wishlist.length}
-        activeCoupon={couponCode}
-        onClose={() => setRewardsOpen(false)}
-        onApplyCoupon={(code) => setCouponCode(code)}
-        onOpenBusinessJoin={() => openBusiness('join')}
-        onToast={showToast}
-      />
+        {auxModal !== null && (
+          <WishlistOrdersModal
+            mode={auxModal}
+            products={products}
+            wishlist={wishlist}
+            orders={orders}
+            onClose={() => setAuxModal(null)}
+            onAddToCart={(id) => addToCart(id, 1)}
+            onToggleWishlist={toggleWishlist}
+            onOpenProduct={(p) => setModalProduct(p)}
+          />
+        )}
+      </Suspense>
 
       {toastMsg && (
         <div className="toast-banner" role="status" aria-live="polite">

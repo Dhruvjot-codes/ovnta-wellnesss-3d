@@ -5,9 +5,15 @@ dist/
 .vercel/
 .env
 .env.*
+.env*
+.env.deploy
+!.env.deploy.example
+!ovanta_frontend/.env.deploy.example
+!ovanta_frontend/.env.vercel.example
 !ovanta_backend/.env.example
 ovanta_frontend/admin/
 ovanta_backend/
 *.log
+*.zip
 .DS_Store
 Thumbs.db

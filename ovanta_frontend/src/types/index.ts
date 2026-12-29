@@ -124,26 +124,12 @@ export interface HerbProfile {
   accent: string;
 }
 
-export interface BusinessQueryPayload {
-  fullName: string;
-  phone: string;
-  email: string;
+export interface AchieverSlide {
+  id: string;
+  name: string;
+  title: string;
   city: string;
-  partnerType: string;
-  message: string;
-}
-
-export interface BusinessQueryRecord extends BusinessQueryPayload {
-  queryId: string;
+  quote: string;
+  image: string;
   createdAt: string;
-  status: string;
-}
-
-export interface PartnerSession {
-  partnerId: string;
-  fullName: string;
-  email: string;
-  city: string;
-  tier: string;
-  isDemo?: boolean;
 }

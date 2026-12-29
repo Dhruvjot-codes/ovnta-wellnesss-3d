@@ -1,11 +1,9 @@
 import { BRAND_CONFIG, CATEGORIES, PRODUCTS } from '../data/catalog';
 import type {
-  BusinessQueryPayload,
-  BusinessQueryRecord,
+  AchieverSlide,
   CartItem,
   Order,
   OrderCustomer,
-  PartnerSession,
   PaymentMethod,
   Product,
 } from '../types';
@@ -16,11 +14,8 @@ const KEYS = {
   coupon: 'ovnta_v2_coupon',
   orders: 'ovnta_v2_orders',
   newsletter: 'ovnta_v2_newsletter',
-  businessQueries: 'ovnta_v2_business_queries',
-  partnerSession: 'ovnta_v2_partner_session',
+  achievers: 'ovnta_v2_achievers',
 };
-
-const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined) || '/api';
 
 function safeRead<T>(key: string, fallback: T): T {
   try {
@@ -39,26 +34,8 @@ function safeWrite<T>(key: string, value: T): void {
   }
 }
 
-async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> {
-  const headers = new Headers(options.headers || {});
-  if (!headers.has('Content-Type') && options.body) {
-    headers.set('Content-Type', 'application/json');
-  }
-  const res = await fetch(`${API_BASE}${path}`, { ...options, headers });
-  const data = (await res.json().catch(() => ({}))) as T & { error?: string };
-  if (!res.ok) {
-    throw new Error(data.error || `Request failed (${res.status})`);
-  }
-  return data;
-}
-
 export function formatINR(amount: number): string {
   return `₹${Math.round(amount).toLocaleString('en-IN')}`;
-}
-
-export function discountPercent(product: Product): number {
-  if (!product.mrp || product.mrp <= 0) return 0;
-  return Math.max(0, Math.round((1 - product.price / product.mrp) * 100));
 }
 
 export interface CartTotals {
@@ -88,8 +65,11 @@ export function calculateCartTotals(
     })
     .filter((line): line is { product: Product; qty: number } => line !== null);
 
-  const subtotal = lines.reduce((sum, l) => sum + l.product.price * l.qty, 0);
-  const mrpTotal = lines.reduce((sum, l) => sum + l.product.mrp * l.qty, 0);
+  const subtotal = lines.reduce(
+    (sum, l) => sum + (l.product.mrp || l.product.price) * l.qty,
+    0
+  );
+  const mrpTotal = subtotal;
   const count = lines.reduce((sum, l) => sum + l.qty, 0);
 
   const normalized = couponCode.trim().toUpperCase();
@@ -160,19 +140,6 @@ export const storeApi = {
   getProducts: () => PRODUCTS,
   getCategories: () => CATEGORIES,
 
-  // Uses local backend if running, otherwise uses static products.json seamlessly
-  async fetchLiveProducts(): Promise<{ products: Product[]; fromBackend: boolean }> {
-    try {
-      const data = await apiFetch<{ products: Product[] }>('/products');
-      if (Array.isArray(data.products) && data.products.length > 0) {
-        return { products: data.products, fromBackend: true };
-      }
-      return { products: PRODUCTS, fromBackend: false };
-    } catch {
-      return { products: PRODUCTS, fromBackend: false };
-    }
-  },
-
   loadCart: (): CartItem[] => safeRead<CartItem[]>(KEYS.cart, []),
   saveCart: (cart: CartItem[]): void => safeWrite(KEYS.cart, cart),
 
@@ -183,6 +150,8 @@ export const storeApi = {
   saveCoupon: (code: string): void => safeWrite(KEYS.coupon, code),
 
   loadOrders: (): Order[] => safeRead<Order[]>(KEYS.orders, []),
+
+  loadAchievers: (): AchieverSlide[] => safeRead<AchieverSlide[]>(KEYS.achievers, []),
 
   checkPincodeAvailability: (pincode: string): {
     available: boolean;
@@ -231,7 +200,7 @@ export const storeApi = {
         id: l.product.id,
         name: l.product.name,
         size: l.product.size,
-        price: l.product.price,
+        price: l.product.mrp || l.product.price,
         qty: l.qty,
       })),
       subtotal: totals.subtotal,
@@ -242,94 +211,24 @@ export const storeApi = {
       total: totals.total,
     };
 
-    try {
-      const res = await apiFetch<{ order: Order }>('/orders', {
-        method: 'POST',
-        body: JSON.stringify(payload),
-      });
-      const existing = safeRead<Order[]>(KEYS.orders, []);
-      safeWrite(KEYS.orders, [res.order, ...existing]);
-      return res.order;
-    } catch {
-      const existing = safeRead<Order[]>(KEYS.orders, []);
-      safeWrite(KEYS.orders, [payload, ...existing]);
-      return payload;
-    }
+    const existing = safeRead<Order[]>(KEYS.orders, []);
+    safeWrite(KEYS.orders, [payload, ...existing]);
+    return payload;
   },
 
   subscribeNewsletter: async (email: string): Promise<{ ok: boolean }> => {
-    try {
-      return await apiFetch<{ ok: boolean }>('/newsletter', {
-        method: 'POST',
-        body: JSON.stringify({ email }),
-      });
-    } catch {
-      const list = safeRead<string[]>(KEYS.newsletter, []);
-      if (!list.includes(email)) safeWrite(KEYS.newsletter, [...list, email]);
-      return { ok: true };
-    }
+    const list = safeRead<string[]>(KEYS.newsletter, []);
+    if (!list.includes(email)) safeWrite(KEYS.newsletter, [...list, email]);
+    return { ok: true };
   },
 
-  submitContactInquiry: async (payload: {
+  submitContactInquiry: async (_payload: {
     name: string;
     email: string;
     phone: string;
     message: string;
-  }): Promise<{ ok: boolean; ticketId: string }> => {
-    try {
-      return await apiFetch<{ ok: boolean; ticketId: string }>('/contact', {
-        method: 'POST',
-        body: JSON.stringify(payload),
-      });
-    } catch {
-      return {
-        ok: true,
-        ticketId: `CARE-${Math.floor(1000 + Math.random() * 9000)}`,
-      };
-    }
-  },
-
-  loadBusinessQueries: (): BusinessQueryRecord[] =>
-    safeRead<BusinessQueryRecord[]>(KEYS.businessQueries, []),
-
-  submitBusinessQuery: async (
-    payload: BusinessQueryPayload
-  ): Promise<BusinessQueryRecord> => {
-    const fallback: BusinessQueryRecord = {
-      ...payload,
-      queryId: `OVN-BIZ-${Math.floor(1000 + Math.random() * 9000)}`,
-      createdAt: new Date().toISOString(),
-      status: 'Pending Team Outreach',
-    };
-    try {
-      const res = await apiFetch<{ ok: boolean; query: BusinessQueryRecord }>(
-        '/business/query',
-        {
-          method: 'POST',
-          body: JSON.stringify(payload),
-        }
-      );
-      const existing = safeRead<BusinessQueryRecord[]>(KEYS.businessQueries, []);
-      safeWrite(KEYS.businessQueries, [res.query, ...existing]);
-      return res.query;
-    } catch {
-      const existing = safeRead<BusinessQueryRecord[]>(KEYS.businessQueries, []);
-      safeWrite(KEYS.businessQueries, [fallback, ...existing]);
-      return fallback;
-    }
-  },
-
-  loadPartnerSession: (): PartnerSession | null =>
-    safeRead<PartnerSession | null>(KEYS.partnerSession, null),
-
-  savePartnerSession: (session: PartnerSession): void =>
-    safeWrite(KEYS.partnerSession, session),
-
-  clearPartnerSession: (): void => {
-    try {
-      localStorage.removeItem(KEYS.partnerSession);
-    } catch {
-      // Ignore storage removal failures
-    }
-  },
+  }): Promise<{ ok: boolean; ticketId: string }> => ({
+    ok: true,
+    ticketId: `CARE-${Math.floor(1000 + Math.random() * 9000)}`,
+  }),
 };

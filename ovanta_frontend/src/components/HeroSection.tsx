@@ -11,6 +11,9 @@ import {
   Users,
 } from 'lucide-react';
 import type { Product } from '../types';
+import { BoundaryLeaves } from './BoundaryLeaves';
+import { ResilientImage } from './ResilientImage';
+import { useTranslation } from '../i18n/LanguageContext';
 
 interface HeroSectionProps {
   products: Product[];
@@ -18,71 +21,40 @@ interface HeroSectionProps {
   onAddToCart: (productId: string) => void;
 }
 
-const ORBIT_MEDALLIONS = [
-  {
-    id: 'plant',
-    lines: ['प्राकृतिक', '(Plant Based)', 'फॉर्मूला'],
-    Icon: Leaf,
-  },
-  {
-    id: 'herbs',
-    lines: ['चुनी हुई', 'आयुर्वेदिक', 'जड़ी-बूटियाँ'],
-    Icon: Sprout,
-  },
-  {
-    id: 'quality',
-    lines: ['गुणवत्ता', 'मानकों के अनुसार', 'निर्माण'],
-    Icon: ShieldCheck,
-  },
-  {
-    id: 'pure',
-    lines: ['शुद्ध, सुरक्षित', 'और प्रभावी', 'संयोजन'],
-    Icon: FlaskConical,
-  },
-  {
-    id: 'absorb',
-    lines: ['उत्तम', 'अवशोषण', '(Better', 'Absorption)'],
-    Icon: Droplets,
-  },
-  {
-    id: 'family',
-    lines: ['पूरे परिवार', 'के लिए', 'उपयुक्त'],
-    Icon: Users,
-  },
-];
-
-const HERO_TRUST_PILLS = [
-  { label: 'प्राकृतिक सामग्री', Icon: Leaf },
-  { label: 'गुणवत्ता की जाँच', Icon: Award },
-  { label: 'वैज्ञानिक प्रक्रिया', Icon: FlaskConical },
-  { label: 'विश्वसनीय और सुरक्षित', Icon: ShieldCheck },
-];
+const MEDALLION_ICONS = [Leaf, Sprout, ShieldCheck, FlaskConical, Droplets, Users];
+const PILL_ICONS = [Leaf, Award, FlaskConical, ShieldCheck];
 
 export const HeroSection: React.FC<HeroSectionProps> = () => {
+  const { lang, t } = useTranslation();
+
   return (
     <section id="top" className="hero-dropper-stage">
       {/* Exact Reference Dropper Bottle, Falling Drop, Leaves & Golden Contrast */}
       <div className="hero-dropper-bg-layer" aria-hidden="true">
-        <img
-          src="/images/hero-dropper-bg.jpg"
+        <ResilientImage
+          src="/images/hero-dropper-bg.webp"
           alt=""
           className="hero-dropper-img"
           fetchPriority="high"
+          decoding="async"
         />
         <div className="hero-dropper-scrim" />
         {/* Animated golden shimmer ripple where the droplet falls */}
         <span className="droplet-pulse-ring" />
       </div>
 
+      {/* Opening entrance boundary leaves that glide in on arrival & parallax on scroll */}
+      <BoundaryLeaves variant="hero-entry" />
+
       <div className="container hero-dropper-inner">
         <div className="hero-dropper-grid">
           {/* Left Hero Copy (Centered alignment matching reference) */}
           <div className="hero-dropper-copy">
-            <h1 id="main-heading" tabIndex={-1} className="hero-hi-title anim-slide-left" lang="hi">
-              <span>हर Drop में</span>
-              <span className="gold-word">प्रकृति की शक्ति,</span>
+            <h1 id="main-heading" tabIndex={-1} className="hero-hi-title anim-slide-left" lang={lang}>
+              <span>{t.hero.line1}</span>
+              <span className="gold-word">{t.hero.gold1}</span>
               <span>
-                <em className="gold-word">गुणवत्ता</em> का विश्वास
+                <em className="gold-word">{t.hero.gold2}</em> {t.hero.endWord}
               </span>
             </h1>
 
@@ -92,20 +64,18 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
               <span className="div-line" />
             </div>
 
-            <p className="hero-hi-desc anim-fade-up-delay" lang="hi">
-              OVNTA Wellnesss के प्रत्येक Drop में चुनी हुई प्राकृतिक जड़ी-बूटियाँ,
-              आयुर्वेदिक गुणवत्ता मानकों के साथ, आपके और आपके परिवार के समग्र
-              स्वास्थ्य का सहयोग करती है।
+            <p className="hero-hi-desc anim-fade-up-delay" lang={lang}>
+              {t.hero.desc}
             </p>
 
             <div className="hero-dropper-ctas anim-fade-up-delay-2">
               <a href="#collection" className="btn btn-primary btn-hero-pill">
                 <ShoppingCart size={16} aria-hidden="true" />
-                <span>Explore Products</span>
+                <span>{t.hero.exploreBtn}</span>
                 <ArrowRight size={16} aria-hidden="true" />
               </a>
               <a href="#ayurvedic-craft" className="btn btn-cream-outline">
-                <span>Learn More</span>
+                <span>{t.hero.learnMoreBtn}</span>
               </a>
             </div>
           </div>
@@ -148,17 +118,17 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
               </svg>
 
               <ul className="orbit-medallions-list" aria-label="Formulation highlights">
-                {ORBIT_MEDALLIONS.map((item, idx) => {
-                  const Icon = item.Icon;
+                {t.hero.medallions.map((item, idx) => {
+                  const Icon = MEDALLION_ICONS[idx % MEDALLION_ICONS.length];
                   return (
                     <li
                       key={item.id}
                       className={`orbit-medallion orbit-medallion--${idx + 1}`}
                     >
                       <span className="medallion-ic" aria-hidden="true">
-                        <Icon size={19} strokeWidth={2.2} />
+                        <Icon size={22} strokeWidth={2.2} />
                       </span>
-                      <span className="medallion-txt" lang="hi">
+                      <span className="medallion-txt" lang={lang}>
                         {item.lines.map((ln) => (
                           <span key={ln}>{ln}</span>
                         ))}
@@ -173,14 +143,14 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
 
         {/* Bottom Floating Ivory & Gold Assurance Bar */}
         <ul className="hero-bottom-pill-bar anim-fade-up-delay-2" aria-label="Core quality standards">
-          {HERO_TRUST_PILLS.map((pill) => {
-            const Icon = pill.Icon;
+          {t.hero.pills.map((label, idx) => {
+            const Icon = PILL_ICONS[idx % PILL_ICONS.length];
             return (
-              <li key={pill.label}>
+              <li key={label}>
                 <span className="trust-pill-ring" aria-hidden="true">
                   <Icon size={17} />
                 </span>
-                <strong lang="hi">{pill.label}</strong>
+                <strong lang={lang}>{label}</strong>
               </li>
             );
           })}

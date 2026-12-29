@@ -2,12 +2,14 @@ import React from 'react';
 import { Eye, Heart, Minus, Plus } from 'lucide-react';
 import type { Product } from '../types';
 import { ProductArtwork } from './ProductArtwork';
-import { discountPercent, formatINR } from '../services/storeApi';
+import { formatINR } from '../services/storeApi';
+import { useTranslation } from '../i18n/LanguageContext';
 
 interface ProductCardProps {
   product: Product;
   qtyInCart: number;
   isWishlisted: boolean;
+  priority?: boolean;
   onOpenProduct: (product: Product) => void;
   onToggleWishlist: (productId: string) => void;
   onSetQty: (productId: string, nextQty: number) => void;
@@ -17,11 +19,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   product,
   qtyInCart,
   isWishlisted,
+  priority = false,
   onOpenProduct,
   onToggleWishlist,
   onSetQty,
 }) => {
-  const off = discountPercent(product);
+  const { lang, t } = useTranslation();
+  const catLabel = t.collection.categories[product.cat]?.label || product.cat;
+  const summaryText = lang === 'hi' ? product.short || product.enShort : product.enShort;
 
   return (
     <article className="product-card">
@@ -32,13 +37,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           onClick={() => onOpenProduct(product)}
           aria-label={`View details for ${product.name}`}
         >
-          <ProductArtwork product={product} className="product-img" />
+          <ProductArtwork product={product} className="product-img" priority={priority} />
         </button>
 
         {product.best ? (
-          <span className="product-badge badge-best">Best Seller</span>
+          <span className="product-badge badge-best">{t.product.bestBadge}</span>
         ) : product.isNew ? (
-          <span className="product-badge badge-new">New</span>
+          <span className="product-badge badge-new">{t.product.newBadge}</span>
         ) : null}
 
         <div className="product-quick-actions">
@@ -50,7 +55,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             title="Quick view herbs & details"
           >
             <Eye size={14} aria-hidden="true" />
-            <span>View</span>
+            <span>{t.product.viewBtn}</span>
           </button>
 
           <button
@@ -75,7 +80,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
       <div className="product-body">
         <div className="product-meta">
-          <span className="product-cat">{product.cat}</span>
+          <span className="product-cat">{catLabel}</span>
           <span className="product-size">{product.size}</span>
         </div>
 
@@ -89,15 +94,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           </button>
         </h3>
 
-        <p className="product-summary">{product.enShort}</p>
+        <p className="product-summary" lang={lang === 'hi' ? 'hi' : 'en'}>{summaryText}</p>
 
         <div className="product-foot">
           <div className="product-price">
             <div className="price-main">
-              <strong>{formatINR(product.price)}</strong>
-              <s>{formatINR(product.mrp)}</s>
+              <span className="mrp-label">{t.product.mrp}</span>
+              <strong>{formatINR(product.mrp || product.price)}</strong>
             </div>
-            {off > 0 && <span className="price-off">{off}% OFF</span>}
           </div>
 
           {qtyInCart > 0 ? (
@@ -125,7 +129,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               onClick={() => onSetQty(product.id, 1)}
             >
               <Plus size={15} aria-hidden="true" />
-              <span>Add</span>
+              <span>{t.product.addBtn}</span>
             </button>
           )}
         </div>

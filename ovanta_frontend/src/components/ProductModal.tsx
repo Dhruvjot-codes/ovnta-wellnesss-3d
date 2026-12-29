@@ -12,8 +12,8 @@ import {
 } from 'lucide-react';
 import type { Product } from '../types';
 import { ProductArtwork } from './ProductArtwork';
-import { discountPercent, formatINR, storeApi } from '../services/storeApi';
-import { BRAND_CONFIG } from '../data/catalog';
+import { formatINR, storeApi } from '../services/storeApi';
+import { useTranslation } from '../i18n/LanguageContext';
 
 interface ProductModalProps {
   product: Product | null;
@@ -35,6 +35,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [activeTab, setActiveTab] = useState<'overview' | 'hindi' | 'dosage'>('overview');
   const [qty, setQty] = useState(1);
+  const { t } = useTranslation();
   const [pincode, setPincode] = useState('');
   const [pinResult, setPinResult] = useState<{
     available: boolean;
@@ -86,8 +87,6 @@ export const ProductModal: React.FC<ProductModalProps> = ({
     );
   }
 
-  const off = discountPercent(product);
-
   const checkPin = (e: React.FormEvent) => {
     e.preventDefault();
     setPinResult(storeApi.checkPincodeAvailability(pincode));
@@ -132,8 +131,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             </div>
             <div className="modal-herb-strip">
               <strong>
-                <Sprout size={14} aria-hidden="true" /> Key Ayurvedic Herbs &amp;
-                Ingredients
+                <Sprout size={14} aria-hidden="true" /> {t.product.keyHerbs}
               </strong>
               <p>{product.enIng}</p>
             </div>
@@ -143,17 +141,11 @@ export const ProductModal: React.FC<ProductModalProps> = ({
             <h1 id="product-modal-title">{product.name}</h1>
 
             <div className="modal-price-row">
-              <strong>{formatINR(product.price)}</strong>
-              <s>{formatINR(product.mrp)}</s>
-              {off > 0 && <span className="discount-pill">{off}% OFF</span>}
+              <span className="mrp-label">{t.product.mrp}</span>
+              <strong>{formatINR(product.mrp || product.price)}</strong>
             </div>
 
-            <p className="modal-tax-note">
-              Inclusive of all taxes ·{' '}
-              {product.price >= BRAND_CONFIG.freeShippingAbove
-                ? 'Qualifies for FREE delivery'
-                : `Free delivery above ${formatINR(BRAND_CONFIG.freeShippingAbove)}`}
-            </p>
+            <p className="modal-tax-note">{t.product.inclTaxes}</p>
 
             <div className="modal-tags">
               {product.tags.map((tag) => (
@@ -207,7 +199,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 }}
               >
                 <ShoppingBag size={16} aria-hidden="true" />
-                <span>Add to Bag</span>
+                <span>{t.product.addToBag}</span>
               </button>
               <button
                 type="button"
@@ -218,14 +210,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 }}
               >
                 <Zap size={16} aria-hidden="true" />
-                <span>Buy Now · {formatINR(product.price * qty)}</span>
+                <span>{t.product.buyNow} · {formatINR((product.mrp || product.price) * qty)}</span>
               </button>
             </div>
 
             <form className="pincode-box" onSubmit={checkPin}>
               <label htmlFor="modal-pincode">
-                <MapPin size={14} aria-hidden="true" /> Check Delivery &amp; COD
-                Availability
+                <MapPin size={14} aria-hidden="true" /> {t.product.checkDelivery}
               </label>
               <div className="pincode-row">
                 <input
@@ -235,12 +226,12 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                   maxLength={6}
                   pattern="[1-9][0-9]{5}"
                   autoComplete="postal-code"
-                  placeholder="Enter 6-digit pincode"
+                  placeholder={t.product.pincodePlaceholder}
                   value={pincode}
                   onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
                 />
                 <button type="submit" className="btn btn-ghost-dark btn-sm">
-                  Check
+                  {t.product.checkBtn}
                 </button>
               </div>
               {pinResult && (
@@ -307,7 +298,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               {activeTab === 'hindi' && (
                 <div lang="hi">
                   <p>{product.desc}</p>
-                  <h4>मुख्य लाभ एवं उपयोग</h4>
+                  <h4>मुख्य फायदे और इस्तेमाल</h4>
                   <ul className="modal-benefits">
                     {product.benefits.map((b) => (
                       <li key={b}>
@@ -317,7 +308,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                     ))}
                   </ul>
                   <p className="ing-line">
-                    <strong>मुख्य घटक:</strong> {product.ing}
+                    <strong>मुख्य जड़ी-बूटियाँ:</strong> {product.ing}
                   </p>
                   {product.tagline && (
                     <p className="hindi-tagline">
@@ -333,11 +324,11 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                     <strong>Suggested Use:</strong> {product.enHow}
                   </p>
                   <p lang="hi" className="hindi-sub">
-                    <strong>सेवन / उपयोग विधि:</strong> {product.how}
+                    <strong>इस्तेमाल करने का तरीका:</strong> {product.how}
                   </p>
                   {product.caution && (
                     <p className="caution-note" lang="hi">
-                      <strong>सावधानी:</strong> {product.caution}
+                      <strong>ध्यान दें:</strong> {product.caution}
                     </p>
                   )}
                   <table className="specs-table">

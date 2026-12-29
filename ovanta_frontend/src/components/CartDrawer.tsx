@@ -145,7 +145,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                     <strong>{product.name}</strong>
                     <small>{product.size}</small>
                     <div className="cart-item-price">
-                      <span>{formatINR(product.price * qty)}</span>
+                      <span>{formatINR((product.mrp || product.price) * qty)}</span>
                       <button
                         type="button"
                         className="remove-link"
