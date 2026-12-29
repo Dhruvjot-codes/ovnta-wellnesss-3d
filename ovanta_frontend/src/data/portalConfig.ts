@@ -2,8 +2,8 @@ const rawPortalBase = (import.meta.env.VITE_PORTAL_BASE_URL as string | undefine
   ?.trim()
   .replace(/\/+$/, '');
 
-// Set VITE_PORTAL_BASE_URL in Vercel (e.g. https://portal.ovntawellnesss.com) when DNS points the root domain to Vercel
-const PORTAL_BASE = rawPortalBase || 'https://ovntawellnesss.com';
+// Defaults to https://portal.ovntawellnesss.com (override via VITE_PORTAL_BASE_URL in Vercel if needed)
+const PORTAL_BASE = rawPortalBase || 'https://portal.ovntawellnesss.com';
 
 export const PORTAL_URLS = {
   base: PORTAL_BASE,
