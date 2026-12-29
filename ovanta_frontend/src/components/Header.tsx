@@ -338,7 +338,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <button
               type="button"
-              className="icon-btn"
+              className="icon-btn hide-xs"
               onClick={onOpenOrders}
               aria-label={`My orders (${ordersCount})`}
               title={t.nav.ordersLabel}
@@ -492,6 +492,30 @@ export const Header: React.FC<HeaderProps> = ({
                 <UserPlus size={15} aria-hidden="true" />
                 <span>{t.nav.register}</span>
               </a>
+            </div>
+            <div className="mobile-quick-row">
+              <button
+                type="button"
+                className="mobile-quick-btn"
+                onClick={() => {
+                  closeDrawer();
+                  onOpenWishlist();
+                }}
+              >
+                <Heart size={14} aria-hidden="true" />
+                <span>{t.nav.wishlistLabel} ({wishlistCount})</span>
+              </button>
+              <button
+                type="button"
+                className="mobile-quick-btn"
+                onClick={() => {
+                  closeDrawer();
+                  onOpenOrders();
+                }}
+              >
+                <Package size={14} aria-hidden="true" />
+                <span>{t.nav.ordersLabel} ({ordersCount})</span>
+              </button>
             </div>
             <ul className="mobile-nav-list">
               <li><a href="#top" onClick={closeDrawer}>{t.nav.home}</a></li>
