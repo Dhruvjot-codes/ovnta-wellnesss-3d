@@ -265,12 +265,12 @@ textarea {
 }
 
 .header-inner--ref {
-  width: min(1420px, 100% - 24px);
+  width: min(1440px, 100% - 24px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: clamp(6px, 0.9vw, 14px);
-  min-height: 68px;
+  min-height: 66px;
   position: relative;
   z-index: 2;
 }
@@ -326,7 +326,7 @@ textarea {
 }
 
 .brand-logo--scallop img {
-  height: 64px;
+  height: 58px;
   width: auto;
   max-width: none;
   object-fit: contain;
@@ -5646,20 +5646,25 @@ dialog::backdrop {
 /* ---------- Responsive ---------- */
 @media (max-width: 1480px) {
   .brand-logo--scallop img {
-    height: 60px;
+    height: 54px;
   }
   .primary-nav--ref a,
   .nav-dropdown-trigger,
   .nav-link-btn {
     padding: 5px 6px;
-    font-size: 0.79rem;
+    font-size: 0.8rem;
   }
   .header-actions--ref {
     gap: 4px;
   }
   .header-actions--ref .icon-btn {
-    min-width: 33px;
-    min-height: 33px;
+    min-width: 32px;
+    min-height: 32px;
+  }
+  .lang-pill-btn {
+    padding: 0 6px;
+    min-height: 25px;
+    font-size: 0.7rem;
   }
   .portal-auth-link {
     padding: 0 8px;
@@ -5668,12 +5673,37 @@ dialog::backdrop {
   }
   .header-actions--ref .shop-now-pill {
     padding: 0 11px;
-    min-height: 35px;
+    min-height: 34px;
     font-size: 0.79rem;
   }
 }
 
-@media (max-width: 1360px) {
+@media (max-width: 1260px) {
+  .brand-logo--scallop img {
+    height: 50px;
+  }
+  .primary-nav--ref a,
+  .nav-dropdown-trigger,
+  .nav-link-btn {
+    padding: 5px 5px;
+    font-size: 0.76rem;
+  }
+  .portal-auth-link svg {
+    display: none;
+  }
+  .portal-auth-link {
+    padding: 0 8px;
+    min-height: 29px;
+    font-size: 0.72rem;
+  }
+  .header-actions--ref .shop-now-pill {
+    padding: 0 10px;
+    min-height: 33px;
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-width: 1080px) {
   .primary-nav--ref {
     display: none;
   }
@@ -5681,16 +5711,10 @@ dialog::backdrop {
     display: grid;
   }
   .brand-logo--scallop {
-    transform: translateY(5px);
+    transform: translateY(4px);
   }
   .brand-logo--scallop img {
-    height: 62px;
-  }
-}
-
-@media (max-width: 820px) {
-  .portal-auth-group {
-    display: none;
+    height: 54px;
   }
 }
 
@@ -5872,27 +5896,37 @@ dialog::backdrop {
   }
 }
 
+@media (max-width: 740px) {
+  .portal-auth-group {
+    display: none;
+  }
+  .hide-sm {
+    display: none;
+  }
+}
+
 @media (max-width: 680px) {
   .container {
     width: min(1240px, 100% - 20px);
   }
   .header-inner--ref {
-    width: min(1360px, 100% - 20px);
-    min-height: 62px;
+    width: 100%;
+    padding-inline: 10px;
+    min-height: 60px;
     gap: 6px;
   }
   .brand-logo--scallop {
     transform: translateY(3px);
   }
   .brand-logo--scallop img {
-    height: 48px;
+    height: 46px;
   }
   .header-actions--ref .lang-switcher {
     display: none;
   }
   .header-actions--ref .shop-now-pill {
     padding: 0 10px;
-    min-height: 36px;
+    min-height: 35px;
     font-size: 0.78rem;
   }
   .hide-sm {
