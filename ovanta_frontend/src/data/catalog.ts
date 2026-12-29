@@ -40,7 +40,7 @@ export const BRAND_CONFIG = {
 export const PRODUCTS: Product[] = productsData as Product[];
 
 export const CATEGORIES: Category[] = [
-  { id: 'all', name: 'All Formulations', tagline: '25 Ayurvedic essentials', iconName: 'Sparkles' },
+  { id: 'all', name: 'All Formulations', tagline: '23 Ayurvedic essentials', iconName: 'Sparkles' },
   { id: 'Liver & Digestion', name: 'Liver & Digestion', tagline: 'Detox & gut harmony', iconName: 'Leaf' },
   { id: 'Heart Care', name: 'Heart Care', tagline: 'Cardio & lipid balance', iconName: 'HeartPulse' },
   { id: 'Joint & Bone Care', name: 'Joint & Bone Care', tagline: 'Mobility & calcium', iconName: 'Bone' },
@@ -52,7 +52,6 @@ export const CATEGORIES: Category[] = [
   { id: 'Thyroid & Glands', name: 'Thyroid & Glands', tagline: 'Glandular balance', iconName: 'Flower2' },
   { id: 'Hair Care', name: 'Hair Care', tagline: 'Roots & scalp nourishment', iconName: 'Sparkle' },
   { id: 'Eye & Oral Care', name: 'Eye & Oral Care', tagline: 'Vision & gum hygiene', iconName: 'Eye' },
-  { id: 'Combos', name: 'Combos', tagline: 'Curated value packs', iconName: 'Gift' },
 ];
 
 export const HERB_PROFILES: HerbProfile[] = [
@@ -193,9 +192,9 @@ export const REVIEWS: Review[] = [
     id: 'rev-4',
     author: 'Gurpreet B.',
     city: 'Amritsar',
-    productName: 'Family Care Pack',
+    productName: 'Alkaline Drops',
     rating: 5,
-    quote: 'The 4-bottle family bundle covers our daily routine in one clean box with free shipping. Very presentable pack for parents.',
+    quote: 'Daily morning drops helped settle post-meal acidity naturally and arrived cleanly packed from Ludhiana.',
     verifiedLabel: 'Sample review',
   },
   {

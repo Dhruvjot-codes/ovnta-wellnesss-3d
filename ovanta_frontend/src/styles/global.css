@@ -265,12 +265,12 @@ textarea {
 }
 
 .header-inner--ref {
-  width: min(1360px, 100% - 24px);
+  width: min(1420px, 100% - 24px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(8px, 1vw, 16px);
-  min-height: 70px;
+  gap: clamp(6px, 0.9vw, 14px);
+  min-height: 68px;
   position: relative;
   z-index: 2;
 }
@@ -326,7 +326,7 @@ textarea {
 }
 
 .brand-logo--scallop img {
-  height: 74px;
+  height: 64px;
   width: auto;
   max-width: none;
   object-fit: contain;
@@ -453,9 +453,7 @@ textarea {
   border: 1px solid rgba(18, 61, 44, 0.14);
 }
 .lang-globe-ic {
-  color: var(--emerald);
-  margin-inline: 5px 2px;
-  flex-shrink: 0;
+  display: none;
 }
 .lang-pill-btn {
   min-height: 28px;
@@ -5646,39 +5644,36 @@ dialog::backdrop {
 /* Admin Portal styles are isolated in ovanta_frontend/admin/admin.css */
 
 /* ---------- Responsive ---------- */
-@media (max-width: 1440px) {
-  .lang-globe-ic {
-    display: none;
-  }
+@media (max-width: 1480px) {
   .brand-logo--scallop img {
-    height: 68px;
+    height: 60px;
   }
   .primary-nav--ref a,
   .nav-dropdown-trigger,
   .nav-link-btn {
     padding: 5px 6px;
-    font-size: 0.81rem;
+    font-size: 0.79rem;
   }
   .header-actions--ref {
     gap: 4px;
   }
   .header-actions--ref .icon-btn {
-    min-width: 34px;
-    min-height: 34px;
+    min-width: 33px;
+    min-height: 33px;
   }
   .portal-auth-link {
     padding: 0 8px;
-    min-height: 31px;
-    font-size: 0.74rem;
+    min-height: 30px;
+    font-size: 0.73rem;
   }
   .header-actions--ref .shop-now-pill {
     padding: 0 11px;
-    min-height: 36px;
-    font-size: 0.8rem;
+    min-height: 35px;
+    font-size: 0.79rem;
   }
 }
 
-@media (max-width: 1320px) {
+@media (max-width: 1360px) {
   .primary-nav--ref {
     display: none;
   }
@@ -5686,10 +5681,10 @@ dialog::backdrop {
     display: grid;
   }
   .brand-logo--scallop {
-    transform: translateY(6px);
+    transform: translateY(5px);
   }
   .brand-logo--scallop img {
-    height: 66px;
+    height: 62px;
   }
 }
 

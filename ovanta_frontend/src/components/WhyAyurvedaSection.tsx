@@ -36,7 +36,7 @@ const PRODUCT_RANGES: Array<{
   { id: 'health', catTarget: 'all', image: '/images/ayurvedic-medicines-herbs.webp', alt: 'Ayurvedic Health Care' },
   { id: 'skin', catTarget: 'Hair Care', thumbKey: 'rangeSkincare', alt: 'Skin and Hair Care' },
   { id: 'personal', catTarget: 'Eye & Oral Care', thumbKey: 'rangePersonalcare', alt: 'Personal Care' },
-  { id: 'home', catTarget: 'Combos', thumbKey: 'rangeHomecare', alt: 'Home & Family Care' },
+  { id: 'home', catTarget: 'all', thumbKey: 'rangeHomecare', alt: 'Home & Family Care' },
 ];
 
 export const WhyAyurvedaSection: React.FC<WhyAyurvedaSectionProps> = ({

@@ -40,7 +40,6 @@ const CATEGORY_VISUALS: Record<string, { hi: string; en: string; img?: string; t
   'Thyroid & Glands': { hi: 'थायरॉइड देखभाल', en: 'Thyroid & Glands', thumbKey: 'catWomen' },
   'Hair Care': { hi: 'बालों की देखभाल', en: 'Hair Care', thumbKey: 'catHair' },
   'Eye & Oral Care': { hi: 'आंख और दांत', en: 'Eye & Oral Care', thumbKey: 'catEyeOral' },
-  Combos: { hi: 'फैमिली कॉम्बो', en: 'Combos & Packs', thumbKey: 'processDelivery' },
 };
 
 export const CollectionSection: React.FC<CollectionSectionProps> = ({
@@ -64,7 +63,6 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
   const railRef = useRef<HTMLDivElement>(null);
   const { lang, t } = useTranslation();
   const thumbs = useThumbAtlas();
-  const comboProducts = allProducts.filter((p) => p.cat === 'Combos');
 
   const scrollRail = (dir: -1 | 1) => {
     const el = railRef.current;
@@ -242,30 +240,6 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
             >
               {t.collection.showAllPrefix} ({allProducts.length})
             </button>
-          </div>
-        )}
-
-        {comboProducts.length > 0 && (
-          <div className="combos-showcase-section">
-            <div className="section-head combos-head">
-              <div>
-                <span className="eyebrow">{t.collection.combosEyebrow}</span>
-                <h3>{t.collection.combosTitle}</h3>
-              </div>
-            </div>
-            <div className="combos-cards-grid">
-              {comboProducts.map((combo) => (
-                <ProductCard
-                  key={combo.id}
-                  product={combo}
-                  qtyInCart={getQty(combo.id)}
-                  isWishlisted={wishlist.includes(combo.id)}
-                  onOpenProduct={onOpenProduct}
-                  onToggleWishlist={onToggleWishlist}
-                  onSetQty={onSetQty}
-                />
-              ))}
-            </div>
           </div>
         )}
       </div>
