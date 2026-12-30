@@ -155,8 +155,6 @@ export const App: React.FC = () => {
     if (sortBy === 'low') sorted.sort((a, b) => a.price - b.price);
     else if (sortBy === 'high') sorted.sort((a, b) => b.price - a.price);
     else if (sortBy === 'az') sorted.sort((a, b) => a.name.localeCompare(b.name));
-    else if (sortBy === 'new') sorted.sort((a, b) => (b.isNew ? 1 : 0) - (a.isNew ? 1 : 0));
-    else if (sortBy === 'best') sorted.sort((a, b) => (b.best ? 1 : 0) - (a.best ? 1 : 0));
     return sorted;
   }, [products, selectedCategory, selectedHerb, searchQuery, sortBy]);
 

@@ -147,14 +147,6 @@ export const ProductModal: React.FC<ProductModalProps> = ({
 
             <p className="modal-tax-note">{t.product.inclTaxes}</p>
 
-            <div className="modal-tags">
-              {product.tags.map((tag) => (
-                <span key={tag} className="tag-chip">
-                  {tag}
-                </span>
-              ))}
-            </div>
-
             <div className="modal-qty-actions">
               <div className="qty-stepper qty-stepper--lg">
                 <button

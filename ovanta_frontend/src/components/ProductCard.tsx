@@ -40,12 +40,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <ProductArtwork product={product} className="product-img" priority={priority} />
         </button>
 
-        {product.best ? (
-          <span className="product-badge badge-best">{t.product.bestBadge}</span>
-        ) : product.isNew ? (
-          <span className="product-badge badge-new">{t.product.newBadge}</span>
-        ) : null}
-
         <div className="product-quick-actions">
           <button
             type="button"

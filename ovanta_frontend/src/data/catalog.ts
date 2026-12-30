@@ -12,7 +12,7 @@ export const BRAND_CONFIG = {
   brand: 'OVNTA Wellnesss',
   tagline: 'Nature se Future tak',
   subTagline: 'Thoughtful care. Everyday wellness.',
-  email: 'Support@ovntawellness.com',
+  email: 'support@ovntawellnesss.com',
   phone: '+91 91151-11553',
   phoneHref: 'tel:+919115111553',
   address: 'St. No. 34, Kot Mangal Singh, Ludhiana, Punjab, India.',
@@ -126,7 +126,7 @@ export const FAQS: FaqItem[] = [
     id: 'faq-delivery',
     question: 'How long does Pan-India delivery take?',
     answer:
-      'Orders are dispatched from our Ludhiana facility within 24 hours. Delivery typically takes 3–5 working days across India, with free shipping on orders above ₹499.',
+      'Orders are dispatched from our Ludhiana facility within 24 hours. Delivery typically takes 3–5 working days across India.',
   },
   {
     id: 'faq-cod',
@@ -156,7 +156,7 @@ export const FAQS: FaqItem[] = [
     id: 'faq-care',
     question: 'How do I contact OVNTA Wellnesss customer care?',
     answer:
-      'Write to Support@ovntawellness.com or call our Ludhiana care desk directly at +91 91151-11553.',
+      'Write to support@ovntawellnesss.com or call our Ludhiana care desk directly at +91 91151-11553.',
   },
 ];
 

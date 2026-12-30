@@ -6,7 +6,7 @@ import { ResilientImage } from './ResilientImage';
 import { useThumbAtlas, type ThumbAtlas } from '../data/thumbAtlas';
 import { useTranslation } from '../i18n/LanguageContext';
 
-export type SortOption = 'featured' | 'best' | 'low' | 'high' | 'az' | 'new';
+export type SortOption = 'featured' | 'low' | 'high' | 'az';
 
 interface CollectionSectionProps {
   products: Product[];
@@ -90,8 +90,6 @@ export const CollectionSection: React.FC<CollectionSectionProps> = ({
               onChange={(e) => onSortChange(e.target.value as SortOption)}
             >
               <option value="featured">{t.collection.sortOptions.featured}</option>
-              <option value="best">{t.collection.sortOptions.best}</option>
-              <option value="new">{t.collection.sortOptions.new}</option>
               <option value="low">{t.collection.sortOptions.low}</option>
               <option value="high">{t.collection.sortOptions.high}</option>
               <option value="az">{t.collection.sortOptions.az}</option>
